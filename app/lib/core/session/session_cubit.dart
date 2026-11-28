@@ -49,6 +49,22 @@ class SessionCubit extends Cubit<SessionState> {
   }
 
   void signedIn(UserRole role) => emit(SessionAuthenticated(role));
+Future<void> roleChanged(UserRole role) async {
+  if (state is! SessionAuthenticated) return;
+
+  final accessToken = await _storage.readAccessToken();
+  final refreshToken = await _storage.readRefreshToken();
+
+  if (accessToken != null && refreshToken != null) {
+    await _storage.saveSession(
+      accessToken: accessToken,
+      refreshToken: refreshToken,
+      role: role,
+    );
+  }
+
+  emit(SessionAuthenticated(role));
+}
 
   Future<void> signedOut() async {
     await _storage.clear();

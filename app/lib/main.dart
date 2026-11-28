@@ -22,6 +22,7 @@ class QuizArenaApp extends StatelessWidget {
     return BlocProvider<SessionCubit>.value(
       value: sl<SessionCubit>(),
       child: MaterialApp.router(
+        debugShowCheckedModeBanner: false,
         title: 'QuizArena',
         theme: buildAppTheme(),
         routerConfig: sl<GoRouter>(),

@@ -3,6 +3,11 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/attempts/presentation/attempts_routes.dart';
+import '../../features/auth/presentation/pages/login_page.dart';
+import '../../features/courses/presentation/courses_routes.dart';
+import '../../features/courses/presentation/pages/home_page.dart';
+import '../../features/leaderboard/presentation/leaderboard_routes.dart';
 import '../../features/quizzes/presentation/quizzes_routes.dart';
 import '../session/session_cubit.dart';
 import 'placeholder_pages.dart';
@@ -31,8 +36,7 @@ GoRouter createRouter(SessionCubit session) {
   return GoRouter(
     initialLocation: AppRoutes.splash,
     refreshListenable: _CubitListenable(session),
-    redirect: (context, state) =>
-        redirectFor(session.state, state.matchedLocation),
+    redirect: (context, state) => redirectFor(session.state, state.matchedLocation),
     routes: [
       GoRoute(
         path: AppRoutes.splash,
@@ -40,14 +44,17 @@ GoRouter createRouter(SessionCubit session) {
       ),
       GoRoute(
         path: AppRoutes.login,
-        builder: (_, __) => const LoginPlaceholderPage(),
+        builder: (_, __) => const LoginPage(),
       ),
       GoRoute(
         path: AppRoutes.home,
-        builder: (_, __) => const HomePlaceholderPage(),
+        builder: (_, __) => const HomePage(),
       ),
       // Chaque membre ajoute ici les routes de SA feature (une ligne par feature)
+      ...coursesRoutes,
       ...quizzesRoutes,
+      ...attemptsRoutes,
+      ...leaderboardRoutes,
     ],
   );
 }

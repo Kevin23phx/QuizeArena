@@ -11,6 +11,7 @@ import '../router/app_router.dart';
 import '../session/session_cubit.dart';
 import '../storage/token_storage.dart';
 import 'service_locator.dart';
+import '../../features/admin/admin_module.dart';
 
 // `sl` est défini dans service_locator.dart ; réexporté pour main.dart et les tests.
 export 'service_locator.dart';
@@ -48,6 +49,7 @@ Future<void> configureDependencies({
 
   // --- features (une ligne chacune, le contenu appartient au propriétaire) ---
   registerAuthModule(sl);
+  registerAdminModule(sl);
   registerCoursesModule(sl);
   registerQuizzesModule(sl);
   registerAttemptsModule(sl);

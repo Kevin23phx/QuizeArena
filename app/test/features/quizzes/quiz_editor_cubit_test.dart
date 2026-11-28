@@ -179,4 +179,55 @@ void main() {
       await cubit.close();
     });
   });
+  group('deleteQuiz', () {
+    setUp(() {
+      when(
+        () => repo.createQuiz(
+          courseId: any(named: 'courseId'),
+          draft: any(named: 'draft'),
+        ),
+      ).thenAnswer((_) async => const Ok(savedQuiz));
+    });
+
+    test('suppression réussie -> retourne true', () async {
+      when(() => repo.deleteQuiz('quiz-1'))
+          .thenAnswer((_) async => const Ok<void>(null));
+
+      final cubit = buildCubit();
+
+      await cubit.load();
+      await cubit.save(draft);
+
+      final result = await cubit.deleteQuiz();
+
+      expect(result, isTrue);
+      expect(cubit.state.saving, isFalse);
+      expect(cubit.state.failure, isNull);
+
+      verify(() => repo.deleteQuiz('quiz-1')).called(1);
+
+      await cubit.close();
+    });
+
+    test('échec réseau -> retourne false et expose une erreur', () async {
+      when(() => repo.deleteQuiz('quiz-1'))
+          .thenAnswer((_) async => const Err(NetworkFailure()));
+
+      final cubit = buildCubit();
+
+      await cubit.load();
+      await cubit.save(draft);
+
+      final result = await cubit.deleteQuiz();
+
+      expect(result, isFalse);
+      expect(cubit.state.saving, isFalse);
+      expect(cubit.state.quiz, savedQuiz);
+      expect(cubit.state.failure, isA<NetworkFailure>());
+
+      verify(() => repo.deleteQuiz('quiz-1')).called(1);
+
+      await cubit.close();
+    });
+  });
 }

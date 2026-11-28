@@ -23,7 +23,7 @@ final class QuizzesStarted extends QuizzesEvent {
   const QuizzesStarted();
 }
 
-/// Rechargement explicite (bouton Réessayer, retour de l'éditeur).
+/// Rechargement explicite.
 final class QuizzesRefreshed extends QuizzesEvent {
   const QuizzesRefreshed();
 }
@@ -41,6 +41,16 @@ final class QuizzesNextPageRequested extends QuizzesEvent {
   const QuizzesNextPageRequested();
 }
 
+/// Suppression optimiste d'un quiz.
+final class QuizDeleteRequested extends QuizzesEvent {
+  const QuizDeleteRequested(this.quizId);
+
+  final String quizId;
+
+  @override
+  List<Object?> get props => [quizId];
+}
+
 // --- État ---
 
 class QuizzesState extends Equatable {
@@ -52,6 +62,8 @@ class QuizzesState extends Equatable {
     this.hasMore = false,
     this.loadingMore = false,
     this.failure,
+    this.actionFailure,
+    this.actionId = 0,
   });
 
   final ViewStatus status;
@@ -62,6 +74,12 @@ class QuizzesState extends Equatable {
   final bool loadingMore;
   final Failure? failure;
 
+  /// Erreur liée à une action comme la suppression.
+  final Failure? actionFailure;
+
+  /// Identifiant incrémenté à chaque échec d'action.
+  final int actionId;
+
   QuizzesState copyWith({
     ViewStatus? status,
     List<Quiz>? quizzes,
@@ -71,6 +89,8 @@ class QuizzesState extends Equatable {
     bool? loadingMore,
     Failure? failure,
     bool clearFailure = false,
+    Failure? actionFailure,
+    int? actionId,
   }) {
     return QuizzesState(
       status: status ?? this.status,
@@ -80,33 +100,45 @@ class QuizzesState extends Equatable {
       hasMore: hasMore ?? this.hasMore,
       loadingMore: loadingMore ?? this.loadingMore,
       failure: clearFailure ? null : (failure ?? this.failure),
+      actionFailure: actionFailure ?? this.actionFailure,
+      actionId: actionId ?? this.actionId,
     );
   }
 
   @override
-  List<Object?> get props =>
-      [status, quizzes, query, page, hasMore, loadingMore, failure];
+  List<Object?> get props => [
+        status,
+        quizzes,
+        query,
+        page,
+        hasMore,
+        loadingMore,
+        failure,
+        actionFailure,
+        actionId,
+      ];
 }
 
 // --- BLoC ---
 
-/// Liste paginée des quiz d'un cours, avec recherche.
-///
-/// Transformers choisis :
-/// - recherche : debounce 400 ms + switchMap (pas une requête par frappe ; une
-///   réponse tardive ne remplace pas la plus récente) ;
-/// - chargement / rafraîchissement : restartable (le dernier gagne) ;
-/// - page suivante : droppable (un double appui ne charge pas deux fois).
+/// Liste paginée des quiz d'un cours, avec recherche et suppression optimiste.
 class QuizzesBloc extends Bloc<QuizzesEvent, QuizzesState> {
   QuizzesBloc(this._repository, {required this.courseId})
       : super(const QuizzesState()) {
     on<QuizzesStarted>(_onReload, transformer: restartable());
     on<QuizzesRefreshed>(_onReload, transformer: restartable());
+
     on<QuizzesSearchChanged>(
       _onSearch,
       transformer: debounceRestartable(searchDebounce),
     );
-    on<QuizzesNextPageRequested>(_onNextPage, transformer: droppable());
+
+    on<QuizzesNextPageRequested>(
+      _onNextPage,
+      transformer: droppable(),
+    );
+
+    on<QuizDeleteRequested>(_onDelete);
   }
 
   static const pageSize = 20;
@@ -115,7 +147,10 @@ class QuizzesBloc extends Bloc<QuizzesEvent, QuizzesState> {
   final QuizRepository _repository;
   final String courseId;
 
-  Future<void> _onReload(QuizzesEvent event, Emitter<QuizzesState> emit) =>
+  Future<void> _onReload(
+    QuizzesEvent event,
+    Emitter<QuizzesState> emit,
+  ) =>
       _fetchFirstPage(emit, query: state.query);
 
   Future<void> _onSearch(
@@ -147,15 +182,23 @@ class QuizzesBloc extends Bloc<QuizzesEvent, QuizzesState> {
       case Ok(:final value):
         emit(
           state.copyWith(
-            status: value.items.isEmpty ? ViewStatus.empty : ViewStatus.content,
+            status: value.items.isEmpty
+                ? ViewStatus.empty
+                : ViewStatus.content,
             quizzes: value.items,
             page: value.page,
             hasMore: value.hasMore,
             loadingMore: false,
           ),
         );
+
       case Err(:final failure):
-        emit(state.copyWith(status: ViewStatus.error, failure: failure));
+        emit(
+          state.copyWith(
+            status: ViewStatus.error,
+            failure: failure,
+          ),
+        );
     }
   }
 
@@ -168,6 +211,7 @@ class QuizzesBloc extends Bloc<QuizzesEvent, QuizzesState> {
         state.status != ViewStatus.content) {
       return;
     }
+
     emit(state.copyWith(loadingMore: true));
 
     final result = await _repository.listQuizzes(
@@ -187,8 +231,59 @@ class QuizzesBloc extends Bloc<QuizzesEvent, QuizzesState> {
             loadingMore: false,
           ),
         );
+
       case Err():
         emit(state.copyWith(loadingMore: false));
+    }
+  }
+
+  /// Supprime immédiatement le quiz de la liste.
+  /// Si le serveur refuse la suppression, le quiz est restauré.
+  Future<void> _onDelete(
+    QuizDeleteRequested event,
+    Emitter<QuizzesState> emit,
+  ) async {
+    final index = state.quizzes.indexWhere(
+      (quiz) => quiz.id == event.quizId,
+    );
+
+    if (index < 0) return;
+
+    final removedQuiz = state.quizzes[index];
+
+    // 1. Suppression immédiate dans l'interface.
+    final remaining = [...state.quizzes]..removeAt(index);
+
+    emit(
+      state.copyWith(
+        quizzes: remaining,
+        status: remaining.isEmpty
+            ? ViewStatus.empty
+            : ViewStatus.content,
+      ),
+    );
+
+    // 2. Demande de suppression au dépôt.
+    final result = await _repository.deleteQuiz(event.quizId);
+
+    // 3. Si la suppression échoue, restauration du quiz.
+    if (result is Err<void>) {
+      final restored = [...state.quizzes];
+
+      final restoreIndex = index > restored.length
+          ? restored.length
+          : index;
+
+      restored.insert(restoreIndex, removedQuiz);
+
+      emit(
+        state.copyWith(
+          quizzes: restored,
+          status: ViewStatus.content,
+          actionFailure: result.failure,
+          actionId: state.actionId + 1,
+        ),
+      );
     }
   }
 }
