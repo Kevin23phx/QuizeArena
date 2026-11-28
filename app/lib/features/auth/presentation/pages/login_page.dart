@@ -4,6 +4,7 @@ import 'package:quizarena/core/config.dart';
 import 'package:quizarena/core/di/service_locator.dart';
 import 'package:quizarena/core/theme/app_theme.dart';
 import 'package:quizarena/core/widgets/app_input.dart';
+import 'package:quizarena/core/widgets/app_logo.dart';
 import 'package:quizarena/core/widgets/segmented_tabs.dart';
 
 import '../bloc/auth_cubit.dart';
@@ -195,32 +196,7 @@ class _Brand extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Container(
-            width: 84,
-            height: 84,
-            decoration: BoxDecoration(
-              color: AppColors.accent,
-              borderRadius: BorderRadius.circular(26),
-              boxShadow: const [
-                BoxShadow(
-                  color: Color(0x260F2F33),
-                  blurRadius: 16,
-                  offset: Offset(0, 6),
-                ),
-              ],
-            ),
-            child:
-                const Icon(Icons.quiz_rounded, size: 44, color: AppColors.ink),
-          ),
-          const SizedBox(height: 10),
-          const Text(
-            'QuizArena',
-            style: TextStyle(
-              fontSize: 30,
-              fontWeight: FontWeight.w800,
-              color: AppColors.ink,
-            ),
-          ),
+          const AppLogo(),
           const SizedBox(height: 6),
           const Text(
             'Les quiz de ta classe,\ncorrigés en direct.',

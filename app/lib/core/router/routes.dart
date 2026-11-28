@@ -1,5 +1,4 @@
-abstract final class AppRoutes {
-  static const splash = '/splash';
+﻿abstract final class AppRoutes {
   static const login = '/login';
   static const home = '/home';
 }
