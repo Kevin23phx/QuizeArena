@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:quizarena/core/error/failure.dart';
 import 'package:quizarena/core/network/failure_mapper.dart';
 import 'package:quizarena/core/network/paginated.dart';
+import 'package:quizarena/core/storage/token_storage.dart';
 
 DioException _badResponse(int status, Object? body) {
   final req = RequestOptions(path: '/courses');
@@ -18,6 +19,15 @@ DioException _badResponse(int status, Object? body) {
 }
 
 void main() {
+  group('UserRole (rôles renvoyés par le serveur)', () {
+    test('reconnaît admin en plus de teacher et student', () {
+      expect(UserRole.parse('admin'), UserRole.admin);
+      expect(UserRole.parse('teacher'), UserRole.teacher);
+      expect(UserRole.parse('student'), UserRole.student);
+      expect(UserRole.parse('inconnu'), isNull);
+    });
+  });
+
   group('mapDioException (ErrorResponse du contrat)', () {
     test('422 : details [{field, message}] -> erreurs par champ', () {
       final failure = mapDioException(

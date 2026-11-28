@@ -1,11 +1,14 @@
+import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 
-/// Enregistrement DI de la feature `courses` (propriétaire : Membre 2).
-///
-/// Ordre conseillé : datasource -> repository (type du contrat domain) ->
-/// usecases -> BLoC/Cubit en `registerFactory` (un état neuf par écran).
-/// Dio, TokenStorage et SessionCubit sont déjà disponibles via `sl`.
+import 'data/datasources/course_remote_datasource.dart';
+import 'data/repositories/course_repository_impl.dart';
+import 'domain/repositories/course_repository.dart';
+import 'presentation/cubit/courses_cubit.dart';
+
 void registerCoursesModule(GetIt sl) {
-  // TODO(Membre 2): sl.registerLazySingleton<...Repository>(() => ...RepositoryImpl(sl()));
-  // TODO(Membre 2): sl.registerFactory(() => ...Bloc(sl()));
+  sl.registerLazySingleton<CourseRepository>(
+    () => CourseRepositoryImpl(CourseRemoteDataSource(sl<Dio>())),
+  );
+  sl.registerFactory(() => CoursesCubit(sl<CourseRepository>()));
 }

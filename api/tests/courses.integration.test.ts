@@ -227,11 +227,29 @@ test('quiz authoring is restricted and student responses hide answer keys', asyn
     const response = await fetch(`${baseUrl}/api/v1/courses/${courseId}/quizzes`, {
       method: 'POST',
       headers: { authorization: `Bearer ${teacherToken}`, 'content-type': 'application/json' },
-      body: JSON.stringify({ title: 'HTTP Basics' }),
+      body: JSON.stringify({
+        title: 'HTTP Basics',
+        durationMinutes: 25,
+        status: 'draft',
+        opensAt: null,
+        closesAt: null,
+      }),
     });
-    const body = await response.json() as { data: { id: string; status: string; timePerQuestionSeconds: number } };
+    const body = await response.json() as {
+      data: {
+        id: string;
+        status: string;
+        durationMinutes: number;
+        opensAt: string | null;
+        closesAt: string | null;
+        timePerQuestionSeconds: number;
+      };
+    };
     assert.equal(response.status, 201);
     assert.equal(body.data.status, 'draft');
+    assert.equal(body.data.durationMinutes, 25);
+    assert.equal(body.data.opensAt, null);
+    assert.equal(body.data.closesAt, null);
     assert.equal(body.data.timePerQuestionSeconds, 10);
     quizId = body.data.id;
     publishedQuizId = quizId;
@@ -277,6 +295,35 @@ test('quiz authoring is restricted and student responses hide answer keys', asyn
       body: JSON.stringify({ title: 'Custom timer', timePerQuestionSeconds: 60 }),
     });
     assert.equal(response.status, 422);
+  });
+
+  await context.test('validates the Quiz v4 fields', async () => {
+    const invalidWindow = await fetch(`${baseUrl}/api/v1/courses/${courseId}/quizzes`, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${teacherToken}`, 'content-type': 'application/json' },
+      body: JSON.stringify({
+        title: 'Invalid window',
+        durationMinutes: 10,
+        status: 'draft',
+        opensAt: '2026-01-02T00:00:00.000Z',
+        closesAt: '2026-01-01T00:00:00.000Z',
+      }),
+    });
+    assert.equal(invalidWindow.status, 422);
+
+    const invalidDuration = await fetch(`${baseUrl}/api/v1/courses/${courseId}/quizzes`, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${teacherToken}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ title: 'Invalid duration', durationMinutes: 0, status: 'draft', opensAt: null, closesAt: null }),
+    });
+    assert.equal(invalidDuration.status, 422);
+
+    const publishWithoutQuestions = await fetch(`${baseUrl}/api/v1/quizzes/${quizId}`, {
+      method: 'PATCH',
+      headers: { authorization: `Bearer ${teacherToken}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ title: 'HTTP Basics', durationMinutes: 25, status: 'published', opensAt: null, closesAt: null }),
+    });
+    assert.equal(publishWithoutQuestions.status, 422);
   });
 
   await context.test('requires at least one question before publishing', async () => {
@@ -334,6 +381,7 @@ test('quiz authoring is restricted and student responses hide answer keys', asyn
     const studentBody = await studentResponse.json() as { data: { questions: Array<Record<string, unknown>> } };
     assert.equal(studentResponse.status, 200);
     assert.equal('correctOptionIndex' in studentBody.data.questions[0], false);
+    assert.equal('correctIndex' in studentBody.data.questions[0], false);
   });
 
   await context.test('makes the published quiz visible in the student course list', async () => {
@@ -352,6 +400,122 @@ test('quiz authoring is restricted and student responses hide answer keys', asyn
       headers: { authorization: `Bearer ${strangerToken}` },
     });
     assert.equal(response.status, 404);
+  });
+
+  await context.test('supports quiz list pagination, search, questionCount, draft edits, and close', async () => {
+    const listRes = await fetch(`${baseUrl}/api/v1/courses/${courseId}/quizzes?page=1&limit=10&q=HTTP`, {
+      headers: { authorization: `Bearer ${memberToken}` },
+    });
+    const listBody = await listRes.json() as {
+      data: Array<{ id: string; questionCount: number }>;
+      meta: { page: number; limit: number; total: number };
+    };
+    assert.equal(listRes.status, 200);
+    assert.equal(listBody.data[0].questionCount, 2);
+    assert.deepEqual(listBody.meta, { page: 1, limit: 10, total: 1 });
+
+    // Editing a published quiz or its questions is rejected with 409.
+    const editPublished = await fetch(`${baseUrl}/api/v1/quizzes/${quizId}`, {
+      method: 'PATCH',
+      headers: { authorization: `Bearer ${teacherToken}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ title: 'Should fail' }),
+    });
+    assert.equal(editPublished.status, 409);
+
+    // Draft lifecycle: create -> edit -> add/edit/delete question -> delete draft.
+    const draftRes = await fetch(`${baseUrl}/api/v1/courses/${courseId}/quizzes`, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${teacherToken}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ title: 'Draft Title' }),
+    });
+    assert.equal(draftRes.status, 201);
+    const draftId = ((await draftRes.json()) as { data: { id: string } }).data.id;
+
+    const patchDraftRes = await fetch(`${baseUrl}/api/v1/quizzes/${draftId}`, {
+      method: 'PATCH',
+      headers: { authorization: `Bearer ${teacherToken}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ title: 'Draft Updated', description: 'Notes' }),
+    });
+    assert.equal(patchDraftRes.status, 200);
+
+    const addQRes = await fetch(`${baseUrl}/api/v1/quizzes/${draftId}/questions`, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${teacherToken}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Q1?', options: ['A', 'B'], correctOptionIndex: 0 }),
+    });
+    assert.equal(addQRes.status, 201);
+    const qId = ((await addQRes.json()) as { data: { id: string } }).data.id;
+
+    const patchQRes = await fetch(`${baseUrl}/api/v1/questions/${qId}`, {
+      method: 'PATCH',
+      headers: { authorization: `Bearer ${teacherToken}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Q1 updated?', correctOptionIndex: 1, points: 3 }),
+    });
+    assert.equal(patchQRes.status, 200);
+
+    const studentPatchQ = await fetch(`${baseUrl}/api/v1/questions/${qId}`, {
+      method: 'PATCH',
+      headers: { authorization: `Bearer ${memberToken}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Hack' }),
+    });
+    assert.equal(studentPatchQ.status, 403);
+
+    const delQRes = await fetch(`${baseUrl}/api/v1/questions/${qId}`, {
+      method: 'DELETE',
+      headers: { authorization: `Bearer ${teacherToken}` },
+    });
+    assert.equal(delQRes.status, 204);
+
+    const delDraftRes = await fetch(`${baseUrl}/api/v1/quizzes/${draftId}`, {
+      method: 'DELETE',
+      headers: { authorization: `Bearer ${teacherToken}` },
+    });
+    assert.equal(delDraftRes.status, 204);
+  });
+
+  await context.test('accepts Quiz v4 question field names on a draft quiz', async () => {
+    const quizRes = await fetch(`${baseUrl}/api/v1/courses/${courseId}/quizzes`, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${teacherToken}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ title: 'Alias Draft', durationMinutes: 15, status: 'draft', opensAt: null, closesAt: null }),
+    });
+    assert.equal(quizRes.status, 201);
+    const aliasQuizId = ((await quizRes.json()) as { data: { id: string } }).data.id;
+
+    const questionRes = await fetch(`${baseUrl}/api/v1/quizzes/${aliasQuizId}/questions`, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${teacherToken}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ text: 'Which verb is safe?', choices: ['GET', 'POST'], correctIndex: 0, points: 2 }),
+    });
+    assert.equal(questionRes.status, 201);
+    const questionBody = await questionRes.json() as {
+      data: { quizId: string; text: string; choices: string[]; correctIndex: number; order: number };
+    };
+    assert.equal(questionBody.data.quizId, aliasQuizId);
+    assert.equal(questionBody.data.text, 'Which verb is safe?');
+    assert.deepEqual(questionBody.data.choices, ['GET', 'POST']);
+    assert.equal(questionBody.data.correctIndex, 0);
+    assert.equal(questionBody.data.order, 0);
+
+    const deleteRes = await fetch(`${baseUrl}/api/v1/quizzes/${aliasQuizId}`, {
+      method: 'DELETE',
+      headers: { authorization: `Bearer ${teacherToken}` },
+    });
+    assert.equal(deleteRes.status, 204);
+  });
+
+  await context.test('lists course members only to the course teacher', async () => {
+    const teacherRes = await fetch(`${baseUrl}/api/v1/courses/${courseId}/members?page=1&limit=10`, {
+      headers: { authorization: `Bearer ${teacherToken}` },
+    });
+    const teacherBody = await teacherRes.json() as { data: Array<{ name: string }>; meta: { total: number } };
+    assert.equal(teacherRes.status, 200);
+    assert.ok(teacherBody.meta.total >= 1);
+
+    const studentRes = await fetch(`${baseUrl}/api/v1/courses/${courseId}/members`, {
+      headers: { authorization: `Bearer ${memberToken}` },
+    });
+    assert.equal(studentRes.status, 403);
   });
 });
 
@@ -472,5 +636,21 @@ test('attempts enforce one try and the server-side ten-second question timer', a
       headers: { authorization: `Bearer ${strangerToken}` },
     });
     assert.equal(response.status, 404);
+  });
+
+  await context.test('allows the course teacher to close a published quiz', async () => {
+    const studentClose = await fetch(`${baseUrl}/api/v1/quizzes/${publishedQuizId}/close`, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${memberToken}` },
+    });
+    assert.equal(studentClose.status, 403);
+
+    const teacherClose = await fetch(`${baseUrl}/api/v1/quizzes/${publishedQuizId}/close`, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${teacherToken}` },
+    });
+    const body = await teacherClose.json() as { data: { status: string } };
+    assert.equal(teacherClose.status, 200);
+    assert.equal(body.data.status, 'closed');
   });
 });

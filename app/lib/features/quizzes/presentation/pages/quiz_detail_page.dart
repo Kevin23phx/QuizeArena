@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:quizarena/core/di/service_locator.dart';
 import 'package:quizarena/core/format.dart';
 import 'package:quizarena/core/router/navigation.dart';
@@ -101,22 +102,20 @@ class _Content extends StatelessWidget {
             ),
           ),
           const Spacer(),
+          OutlinedButton.icon(
+            onPressed: () => context.push('/quizzes/${quiz.id}/leaderboard'),
+            icon: const Icon(Icons.leaderboard_outlined),
+            label: const Text('Voir le classement'),
+          ),
+          const SizedBox(height: 8),
           FilledButton(
             // Désactivé hors fenêtre d'ouverture : simple confort d'affichage,
             // le serveur refusera de toute façon un démarrage non autorisé.
-            onPressed: open ? () => _start(context) : null,
+            onPressed:
+                open ? () => context.push('/quizzes/${quiz.id}/start') : null,
             child: Text(open ? 'Démarrer le quiz' : 'Quiz non disponible'),
           ),
         ],
-      ),
-    );
-  }
-
-  void _start(BuildContext context) {
-    // TODO(Membre 4): ouvrir l'écran de passation de la feature `attempts`.
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('La passation sera branchée avec la feature attempts.'),
       ),
     );
   }

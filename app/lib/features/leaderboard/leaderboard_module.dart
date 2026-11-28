@@ -1,11 +1,15 @@
+import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
+import 'data/datasources/leaderboard_remote_datasource.dart';
+import 'data/repositories/leaderboard_repository_impl.dart';
+import 'domain/repositories/leaderboard_repository.dart';
+import 'presentation/cubit/leaderboard_cubit.dart';
 
-/// Enregistrement DI de la feature `leaderboard` (propriétaire : Membre 4).
-///
-/// Ordre conseillé : datasource -> repository (type du contrat domain) ->
-/// usecases -> BLoC/Cubit en `registerFactory` (un état neuf par écran).
-/// Dio, TokenStorage et SessionCubit sont déjà disponibles via `sl`.
 void registerLeaderboardModule(GetIt sl) {
-  // TODO(Membre 4): sl.registerLazySingleton<...Repository>(() => ...RepositoryImpl(sl()));
-  // TODO(Membre 4): sl.registerFactory(() => ...Bloc(sl()));
+  sl.registerLazySingleton<LeaderboardRepository>(
+    () => LeaderboardRepositoryImpl(LeaderboardRemoteDataSource(sl<Dio>())),
+  );
+  sl.registerFactoryParam<LeaderboardCubit, String, void>(
+    (quizId, _) => LeaderboardCubit(sl<LeaderboardRepository>(), quizId),
+  );
 }

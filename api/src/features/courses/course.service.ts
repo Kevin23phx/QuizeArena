@@ -1,9 +1,19 @@
 import { randomInt } from 'node:crypto';
 import { AppError } from '../../core/errors/app-error.js';
-import type { CreateCourseInput, JoinCourseInput, ListCoursesQuery } from './course.schemas.js';
+import type {
+  CreateCourseInput,
+  JoinCourseInput,
+  ListCourseMembersQuery,
+  ListCoursesQuery,
+  UpdateCourseInput,
+} from './course.schemas.js';
 import { CourseMembershipModel } from './course-membership.model.js';
 import { CourseModel } from './course.model.js';
-import type { UserRole } from '../auth/user.model.js';
+import { UserModel, type UserRole } from '../auth/user.model.js';
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
 
 const JOIN_CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const JOIN_CODE_LENGTH = 8;
@@ -107,7 +117,9 @@ export async function listCourses(userId: string, role: UserRole, query: ListCou
           ),
         },
       };
-  const filter = query.q ? { ...baseFilter, $text: { $search: query.q } } : baseFilter;
+  const filter = query.q
+    ? { ...baseFilter, name: { $regex: escapeRegExp(query.q), $options: 'i' } }
+    : baseFilter;
   const skip = (query.page - 1) * query.limit;
   let coursesQuery = CourseModel.find(filter)
     .sort({ createdAt: -1 })
@@ -169,4 +181,58 @@ export async function getCourse(courseId: string, userId: string, role: UserRole
   if (role === 'teacher') return { ...result, joinCode: course.joinCode };
 
   return result;
+}
+
+export async function updateCourse(courseId: string, teacherId: string, input: UpdateCourseInput) {
+  const course = await CourseModel.findOne({ _id: courseId, teacherId }).select('+joinCode');
+  if (!course) throw new AppError(404, 'COURSE_NOT_FOUND', 'Course not found.');
+
+  if (input.name !== undefined) course.name = input.name;
+  if (input.description !== undefined) course.description = input.description;
+  await course.save();
+
+  return {
+    id: course.id,
+    name: course.name,
+    description: course.description,
+    teacherId: course.teacherId.toString(),
+    joinCode: course.joinCode,
+    createdAt: course.createdAt,
+  };
+}
+
+export async function listCourseMembers(
+  courseId: string,
+  teacherId: string,
+  query: ListCourseMembersQuery,
+) {
+  const course = await CourseModel.findById(courseId).select('teacherId');
+  if (!course || course.teacherId.toString() !== teacherId) {
+    throw new AppError(404, 'COURSE_NOT_FOUND', 'Course not found.');
+  }
+
+  const filter = { courseId };
+  const skip = (query.page - 1) * query.limit;
+  const [memberships, total] = await Promise.all([
+    CourseMembershipModel.find(filter).sort({ joinedAt: 1, _id: 1 }).skip(skip).limit(query.limit),
+    CourseMembershipModel.countDocuments(filter),
+  ]);
+
+  const students = await UserModel.find({
+    _id: { $in: memberships.map((membership) => membership.studentId) },
+  }).select('name email');
+  const studentById = new Map(students.map((student) => [student.id, student]));
+
+  return {
+    data: memberships.map((membership) => {
+      const student = studentById.get(membership.studentId.toString());
+      return {
+        studentId: membership.studentId.toString(),
+        name: student?.name ?? 'Unknown student',
+        email: student?.email ?? '',
+        joinedAt: membership.joinedAt,
+      };
+    }),
+    meta: { page: query.page, limit: query.limit, total },
+  };
 }

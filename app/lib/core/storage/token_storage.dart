@@ -3,7 +3,8 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 /// Rôle explicite du compte, défini par le serveur.
 enum UserRole {
   teacher,
-  student;
+  student,
+  admin;
 
   static UserRole? parse(String? value) {
     for (final role in UserRole.values) {

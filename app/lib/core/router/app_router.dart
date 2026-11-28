@@ -5,6 +5,9 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/auth/presentation/pages/register_page.dart';
+import '../../features/attempts/presentation/attempts_routes.dart';
+import '../../features/courses/presentation/pages/courses_page.dart';
+import '../../features/leaderboard/presentation/leaderboard_routes.dart';
 import '../../features/quizzes/presentation/quizzes_routes.dart';
 import '../session/session_cubit.dart';
 import 'placeholder_pages.dart';
@@ -52,10 +55,12 @@ GoRouter createRouter(SessionCubit session) {
       ),
       GoRoute(
         path: AppRoutes.home,
-        builder: (_, __) => const HomePlaceholderPage(),
+        builder: (_, __) => const CoursesPage(),
       ),
       // Chaque membre ajoute ici les routes de SA feature (une ligne par feature)
       ...quizzesRoutes,
+      ...attemptsRoutes,
+      ...leaderboardRoutes,
     ],
   );
 }

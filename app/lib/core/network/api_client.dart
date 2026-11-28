@@ -1,14 +1,19 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 
 import '../storage/token_storage.dart';
 import 'auth_interceptor.dart';
 
 /// URL de l'API injectée au build, jamais en dur dans Git :
 ///   flutter run --dart-define=API_URL=https://api.exemple.com
-const apiBaseUrl = String.fromEnvironment(
-  'API_URL',
-  defaultValue: 'http://10.0.2.2:3000', // émulateur Android -> localhost
-);
+///
+/// Sans `--dart-define`, défaut web = localhost, Android émulateur = 10.0.2.2.
+const _apiUrlEnv = String.fromEnvironment('API_URL');
+
+String get apiBaseUrl {
+  if (_apiUrlEnv.isNotEmpty) return _apiUrlEnv;
+  return kIsWeb ? 'http://localhost:3000' : 'http://10.0.2.2:3000';
+}
 
 /// Préfixe de version commun à toutes les routes du contrat (/api/v1/...).
 /// Les datasources utilisent donc des chemins relatifs : '/courses', '/courses/join'.
@@ -25,10 +30,11 @@ BaseOptions _baseOptions(String baseUrl) => BaseOptions(
 Dio createApiClient({
   required TokenStorage storage,
   required SessionExpiredCallback onSessionExpired,
-  String baseUrl = '$apiBaseUrl$apiPrefix',
+  String? baseUrl,
 }) {
-  final dio = Dio(_baseOptions(baseUrl));
-  final refreshDio = Dio(_baseOptions(baseUrl));
+  final resolvedBaseUrl = baseUrl ?? '$apiBaseUrl$apiPrefix';
+  final dio = Dio(_baseOptions(resolvedBaseUrl));
+  final refreshDio = Dio(_baseOptions(resolvedBaseUrl));
 
   dio.interceptors.add(
     AuthInterceptor(

@@ -1,8 +1,12 @@
 # STATUT DU CONTRAT
 # IMPLEMENTE DANS L'API : Health (/health, /ready), Authentication
-# (/auth/register, /auth/login, /auth/refresh, /auth/logout) et Courses
-# (création, liste, jonction, détail). Quiz: brouillon, questions, publication,
-# liste/détail, tentatives et correction serveur sont implémentés.
+# (/auth/register, /auth/login, /auth/refresh, /auth/logout), Courses
+# (création, liste, jonction, détail), Quiz (brouillon, questions, publication,
+# liste/détail), tentatives et correction serveur, résultats et classement,
+# ainsi que les routes Compte (/me, /me/role-request) et Espace admin
+# (/admin/role-requests, /admin/users). Les comptes admin viennent du seed.
+# Quiz accepte les champs v4 (durationMinutes, status, opensAt, closesAt) et les
+# alias de questions text/choices/correctIndex/order.
 openapi: 3.1.0
 info:
   title: QuizArena API
@@ -570,6 +574,57 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
 
   /api/v1/courses/{courseId}:
+    patch:
+      summary: Modifier un cours
+      description: Réservé à l'enseignant propriétaire; seuls le nom et la description sont modifiables.
+      operationId: updateCourse
+      tags: [Courses]
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: courseId
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: '^[0-9a-fA-F]{24}$'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateCourseRequest'
+      responses:
+        '200':
+          description: Cours modifié.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CourseDetailResponse'
+        '401':
+          description: Access token absent ou invalide.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Rôle enseignant requis.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Cours inexistant ou non détenu par cet enseignant.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Identifiant ou corps invalide.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
     get:
       summary: Lire un cours accessible
       description: >-
@@ -614,6 +669,60 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
         '500':
           description: Une erreur inattendue est survenue.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/courses/{courseId}/members:
+    get:
+      summary: Lister les étudiants membres d'un cours
+      description: Réservé à l'enseignant propriétaire du cours.
+      operationId: listCourseMembers
+      tags:
+        - Courses
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: courseId
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: '^[0-9a-fA-F]{24}$'
+        - name: page
+          in: query
+          schema: { type: integer, minimum: 1, default: 1 }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 50, default: 20 }
+      responses:
+        '200':
+          description: Liste paginée des étudiants inscrits au cours.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CourseMemberListResponse'
+        '401':
+          description: Access token absent ou invalide.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Rôle enseignant requis.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Cours inexistant ou non détenu par cet enseignant.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Identifiant ou pagination invalide.
           content:
             application/json:
               schema:
@@ -681,24 +790,36 @@ paths:
       summary: Lister les quiz d'un cours accessible
       description: >-
         L'enseignant propriétaire voit tous les statuts. L'étudiant membre ne
-        voit que les quiz publiés.
+        voit que les quiz publiés. Liste paginée avec filtre optionnel sur le titre.
       operationId: listCourseQuizzes
       tags: [Quizzes]
       security:
         - BearerAuth: []
+      parameters:
+        - name: page
+          in: query
+          schema: { type: integer, minimum: 1, default: 1 }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 50, default: 20 }
+        - name: q
+          in: query
+          schema: { type: string, minLength: 1, maxLength: 100 }
       responses:
         '200':
-          description: Liste des quiz accessibles.
+          description: Liste paginée des quiz accessibles.
           content:
             application/json:
               schema:
                 type: object
-                required: [data]
+                required: [data, meta]
                 properties:
                   data:
                     type: array
                     items:
                       $ref: '#/components/schemas/Quiz'
+                  meta:
+                    $ref: '#/components/schemas/PaginationMeta'
         '401':
           description: Access token absent ou invalide.
           content:
@@ -707,6 +828,12 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
         '404':
           description: Cours inexistant ou inaccessible.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Paramètres de pagination ou recherche invalides.
           content:
             application/json:
               schema:
@@ -775,6 +902,103 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
 
+  /api/v1/questions/{questionId}:
+    parameters:
+      - name: questionId
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: '^[0-9a-fA-F]{24}$'
+    patch:
+      summary: Modifier une question d'un brouillon
+      description: Réservé à l'enseignant propriétaire tant que le quiz est en brouillon.
+      operationId: updateQuizQuestion
+      tags: [Quizzes]
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateQuestionRequest'
+      responses:
+        '200':
+          description: Question mise à jour.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    $ref: '#/components/schemas/TeacherQuestion'
+        '401':
+          description: Access token absent ou invalide.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Rôle enseignant requis.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Question inexistante ou non détenue par cet enseignant.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Le quiz n'est plus modifiable.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Corps invalide ou index de réponse hors limites.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    delete:
+      summary: Supprimer une question d'un brouillon
+      description: Réservé à l'enseignant propriétaire tant que le quiz est en brouillon.
+      operationId: deleteQuizQuestion
+      tags: [Quizzes]
+      security:
+        - BearerAuth: []
+      responses:
+        '204':
+          description: Question supprimée.
+        '401':
+          description: Access token absent ou invalide.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Rôle enseignant requis.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Question inexistante ou non détenue par cet enseignant.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Le quiz n'est plus modifiable.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
   /api/v1/quizzes/{quizId}/publish:
     post:
       summary: Publier un quiz
@@ -826,11 +1050,11 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
 
-  /api/v1/quizzes/{quizId}:
-    get:
-      summary: Lire un quiz accessible
-      description: Le détail des réponses correctes est inclus uniquement pour l'enseignant propriétaire.
-      operationId: getQuiz
+  /api/v1/quizzes/{quizId}/close:
+    post:
+      summary: Clôturer un quiz publié
+      description: L'enseignant propriétaire peut clôturer un quiz publié.
+      operationId: closeQuiz
       tags: [Quizzes]
       security:
         - BearerAuth: []
@@ -841,6 +1065,57 @@ paths:
           schema:
             type: string
             pattern: '^[0-9a-fA-F]{24}$'
+      responses:
+        '200':
+          description: Quiz clôturé.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Quiz'
+        '401':
+          description: Access token absent ou invalide.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Rôle enseignant requis.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Quiz inexistant ou non détenu par cet enseignant.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Seul un quiz publié peut être clôturé.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/quizzes/{quizId}:
+    parameters:
+      - name: quizId
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: '^[0-9a-fA-F]{24}$'
+    get:
+      summary: Lire un quiz accessible
+      description: Le détail des réponses correctes est inclus uniquement pour l'enseignant propriétaire.
+      operationId: getQuiz
+      tags: [Quizzes]
+      security:
+        - BearerAuth: []
       responses:
         '200':
           description: Quiz et questions accessibles.
@@ -860,6 +1135,94 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
         '404':
           description: Quiz inexistant ou inaccessible.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    patch:
+      summary: Modifier un brouillon de quiz
+      description: Réservé à l'enseignant propriétaire tant que le quiz est en brouillon.
+      operationId: updateQuiz
+      tags: [Quizzes]
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateQuizRequest'
+      responses:
+        '200':
+          description: Brouillon mis à jour.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Quiz'
+        '401':
+          description: Access token absent ou invalide.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Rôle enseignant requis.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Quiz inexistant ou non détenu par cet enseignant.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Le quiz n'est plus modifiable.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Identifiant ou corps invalide.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    delete:
+      summary: Supprimer un brouillon de quiz
+      description: Réservé à l'enseignant propriétaire tant que le quiz est en brouillon.
+      operationId: deleteQuiz
+      tags: [Quizzes]
+      security:
+        - BearerAuth: []
+      responses:
+        '204':
+          description: Brouillon et ses questions supprimés.
+        '401':
+          description: Access token absent ou invalide.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Rôle enseignant requis.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Quiz inexistant ou non détenu par cet enseignant.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Le quiz n'est plus supprimable.
           content:
             application/json:
               schema:
@@ -1107,6 +1470,305 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+  /api/v1/me:
+    get:
+      summary: Compte courant et dernière demande de rôle
+      description: >-
+        Le rôle est relu en base à chaque requête : un changement décidé par un
+        admin est visible immédiatement avec le jeton déjà émis. L'app se
+        réaligne en relisant cette route.
+      operationId: getCurrentAccount
+      tags:
+        - Account
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Compte courant.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Account'
+        '401':
+          description: Jeton manquant ou invalide.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/me/role-request:
+    post:
+      summary: Demander le statut enseignant
+      operationId: createRoleRequest
+      tags:
+        - Account
+      security:
+        - BearerAuth: []
+      responses:
+        '201':
+          description: Demande créée en attente de décision.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                properties:
+                  data:
+                    $ref: '#/components/schemas/RoleRequestSummary'
+        '401':
+          description: Jeton manquant ou invalide.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Demande déjà en attente ou compte qui n'est pas étudiant.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/admin/role-requests:
+    get:
+      summary: Lister les demandes de rôle (admin uniquement)
+      operationId: listRoleRequests
+      tags:
+        - Admin
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [pending, approved, rejected]
+            default: pending
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 20
+      responses:
+        '200':
+          description: Liste paginée des demandes. Aucun hash ni jeton n'est renvoyé.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - meta
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/AdminRoleRequest'
+                  meta:
+                    $ref: '#/components/schemas/PaginationMeta'
+        '403':
+          description: L'appelant n'est pas administrateur.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Paramètres de requête invalides.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/admin/role-requests/{requestId}/decision:
+    post:
+      summary: Accepter ou refuser une demande (admin uniquement)
+      operationId: decideRoleRequest
+      tags:
+        - Admin
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: requestId
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: '^[0-9a-fA-F]{24}$'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DecisionRequest'
+      responses:
+        '200':
+          description: >-
+            Décision enregistrée. Un "approve" passe le compte au rôle teacher
+            et la demande au statut approved en une seule opération logique.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                properties:
+                  data:
+                    $ref: '#/components/schemas/RoleRequestSummary'
+        '403':
+          description: L'appelant n'est pas administrateur.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Demande introuvable.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Demande déjà traitée ou compte devenu indisponible.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Corps invalide.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/admin/users:
+    get:
+      summary: Lister les comptes (admin uniquement)
+      operationId: listAdminUsers
+      tags:
+        - Admin
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: q
+          in: query
+          required: false
+          description: Filtre sur le nom ou l'e-mail.
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 100
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 20
+      responses:
+        '200':
+          description: Liste paginée des comptes publics (sans hash ni jeton).
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - meta
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/AdminUser'
+                  meta:
+                    $ref: '#/components/schemas/PaginationMeta'
+        '403':
+          description: L'appelant n'est pas administrateur.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Paramètres de requête invalides.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/admin/users/{userId}/role:
+    patch:
+      summary: Changer directement le rôle d'un compte (admin uniquement)
+      operationId: updateUserRole
+      tags:
+        - Admin
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: '^[0-9a-fA-F]{24}$'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateUserRoleRequest'
+      responses:
+        '200':
+          description: Rôle mis à jour.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                properties:
+                  data:
+                    $ref: '#/components/schemas/AdminUser'
+        '403':
+          description: La cible est un compte admin, non modifiable.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Compte introuvable.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Rôle invalide (admin interdit par l'API).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
 components:
   securitySchemes:
     BearerAuth:
@@ -1129,6 +1791,18 @@ components:
           type: string
           maxLength: 500
           description: Description du cours, limitée à 500 caractères.
+    UpdateCourseRequest:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        description:
+          type: string
+          maxLength: 500
     JoinCourseRequest:
       type: object
       additionalProperties: false
@@ -1144,6 +1818,7 @@ components:
       type: object
       additionalProperties: false
       required: [title]
+      description: Les champs Quiz v4 sont acceptés ; closesAt doit être postérieur à opensAt.
       properties:
         title:
           type: string
@@ -1152,12 +1827,112 @@ components:
         description:
           type: string
           maxLength: 500
+        durationMinutes:
+          type: integer
+          minimum: 1
+          default: 20
+        status:
+          type: string
+          enum: [draft, published]
+          default: draft
+          description: published exige au moins une question (sinon 422).
+        opensAt:
+          type: [string, 'null']
+          format: date-time
+          default: null
+        closesAt:
+          type: [string, 'null']
+          format: date-time
+          default: null
+    UpdateQuizRequest:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      description: Mêmes champs que CreateQuizRequest, tous facultatifs.
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 100
+        description:
+          type: string
+          maxLength: 500
+        durationMinutes:
+          type: integer
+          minimum: 1
+        status:
+          type: string
+          enum: [draft, published]
+        opensAt:
+          type: [string, 'null']
+          format: date-time
+        closesAt:
+          type: [string, 'null']
+          format: date-time
     CreateQuestionRequest:
       type: object
       additionalProperties: false
       required: [prompt, options, correctOptionIndex]
+      description: Les alias Quiz v4 text/choices/correctIndex/order sont aussi acceptés.
       properties:
         prompt:
+          type: string
+          minLength: 1
+          maxLength: 500
+        text:
+          type: string
+          minLength: 1
+          maxLength: 500
+          description: Alias v4 de prompt.
+        options:
+          type: array
+          minItems: 2
+          maxItems: 6
+          items:
+            type: string
+            minLength: 1
+            maxLength: 150
+        choices:
+          type: array
+          minItems: 2
+          maxItems: 6
+          items:
+            type: string
+            minLength: 1
+            maxLength: 150
+          description: Alias v4 de options.
+        correctOptionIndex:
+          type: integer
+          minimum: 0
+          description: Index de l'unique bonne option; jamais exposé aux étudiants.
+        correctIndex:
+          type: integer
+          minimum: 0
+          description: Alias v4 de correctOptionIndex; jamais exposé aux étudiants.
+        points:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 1
+        position:
+          type: integer
+          minimum: 0
+          description: Position facultative; par défaut, la question est ajoutée en fin de liste.
+        order:
+          type: integer
+          minimum: 0
+          description: Alias v4 de position.
+    UpdateQuestionRequest:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      description: Les alias Quiz v4 text/choices/correctIndex/order sont aussi acceptés.
+      properties:
+        prompt:
+          type: string
+          minLength: 1
+          maxLength: 500
+        text:
           type: string
           minLength: 1
           maxLength: 500
@@ -1169,57 +1944,91 @@ components:
             type: string
             minLength: 1
             maxLength: 150
+        choices:
+          type: array
+          minItems: 2
+          maxItems: 6
+          items:
+            type: string
+            minLength: 1
+            maxLength: 150
         correctOptionIndex:
           type: integer
           minimum: 0
-          description: Index de l'unique bonne option; jamais exposé aux étudiants.
+        correctIndex:
+          type: integer
+          minimum: 0
         points:
           type: integer
           minimum: 1
           maximum: 100
-          default: 1
         position:
           type: integer
           minimum: 0
-          description: Position facultative; par défaut, la question est ajoutée en fin de liste.
+        order:
+          type: integer
+          minimum: 0
     Quiz:
       type: object
-      required: [id, courseId, teacherId, title, description, timePerQuestionSeconds, status, createdAt]
+      required: [id, courseId, teacherId, title, description, durationMinutes, timePerQuestionSeconds, status, questionCount, opensAt, closesAt, createdAt]
       properties:
         id: { type: string }
         courseId: { type: string }
         teacherId: { type: string }
         title: { type: string }
         description: { type: string }
+        durationMinutes:
+          type: integer
+          minimum: 1
+          description: Durée totale du quiz, renseignée par l'enseignant.
         timePerQuestionSeconds:
           type: integer
           const: 10
           description: Durée fixée par l'API pour chaque question.
         status: { type: string, enum: [draft, published, closed] }
+        questionCount:
+          type: integer
+          minimum: 0
+        opensAt:
+          type: [string, 'null']
+          format: date-time
+        closesAt:
+          type: [string, 'null']
+          format: date-time
         createdAt: { type: string, format: date-time }
     QuestionBase:
       type: object
-      required: [id, prompt, options, points, position]
+      required: [id, quizId, prompt, text, options, choices, points, position, order]
       properties:
         id: { type: string }
+        quizId: { type: string }
         prompt: { type: string }
+        text: { type: string, description: Alias v4 de prompt. }
         options:
           type: array
           items: { type: string }
+        choices:
+          type: array
+          items: { type: string }
+          description: Alias v4 de options.
         points: { type: integer }
         position: { type: integer }
+        order: { type: integer, description: Alias v4 de position. }
     TeacherQuestion:
       allOf:
         - $ref: '#/components/schemas/QuestionBase'
         - type: object
-          required: [correctOptionIndex]
+          required: [correctOptionIndex, correctIndex]
           properties:
             correctOptionIndex: { type: integer, minimum: 0 }
+            correctIndex: { type: integer, minimum: 0, description: Alias v4 de correctOptionIndex. }
     StudentQuestion:
       allOf:
         - $ref: '#/components/schemas/QuestionBase'
         - not:
-            required: [correctOptionIndex]
+            anyOf:
+              - required: [correctOptionIndex]
+              - required: [correctIndex]
     QuizDetail:
       allOf:
         - $ref: '#/components/schemas/Quiz'
@@ -1438,6 +2247,36 @@ components:
         joinedAt:
           type: string
           format: date-time
+    CourseMember:
+      type: object
+      required:
+        - studentId
+        - name
+        - email
+        - joinedAt
+      properties:
+        studentId:
+          type: string
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        joinedAt:
+          type: string
+          format: date-time
+    CourseMemberListResponse:
+      type: object
+      required:
+        - data
+        - meta
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/CourseMember'
+        meta:
+          $ref: '#/components/schemas/PaginationMeta'
     PublicUser:
       type: object
       required:
@@ -1463,6 +2302,106 @@ components:
         createdAt:
           type: string
           format: date-time
+    Account:
+      type: object
+      required:
+        - id
+        - name
+        - email
+        - role
+        - roleRequest
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        role:
+          type: string
+          enum: [student, teacher, admin]
+        roleRequest:
+          oneOf:
+            - $ref: '#/components/schemas/RoleRequestSummary'
+            - type: 'null'
+    RoleRequestSummary:
+      type: object
+      required:
+        - id
+        - status
+        - createdAt
+      properties:
+        id:
+          type: string
+        status:
+          type: string
+          enum: [pending, approved, rejected]
+        createdAt:
+          type: string
+          format: date-time
+    DecisionRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - decision
+      properties:
+        decision:
+          type: string
+          enum: [approve, reject]
+    AdminRoleRequest:
+      type: object
+      required:
+        - id
+        - userId
+        - userName
+        - email
+        - status
+        - createdAt
+      properties:
+        id:
+          type: string
+        userId:
+          type: string
+        userName:
+          type: string
+        email:
+          type: string
+          format: email
+        status:
+          type: string
+          enum: [pending, approved, rejected]
+        createdAt:
+          type: string
+          format: date-time
+    AdminUser:
+      type: object
+      required:
+        - id
+        - name
+        - email
+        - role
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        role:
+          type: string
+          enum: [student, teacher, admin]
+    UpdateUserRoleRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - role
+      properties:
+        role:
+          type: string
+          enum: [student, teacher]
+          description: Le rôle admin ne peut jamais être attribué via l'API.
     ErrorResponse:
       type: object
       required:

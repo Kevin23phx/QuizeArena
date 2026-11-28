@@ -1,6 +1,6 @@
 # QuizArena API
 
-L’API fournit le serveur Express, la validation de configuration, MongoDB, les routes de santé, l’authentification, les opérations de cours, les quiz/questions et le parcours de tentative avec timer de 10 secondes par question et correction serveur. Les vues de résultats enseignant, le classement et le mode live restent à implémenter.
+L’API fournit le serveur Express, la validation de configuration, MongoDB, les routes de santé, l’authentification, les opérations de cours (édition, adhésion et liste des membres), les quiz/questions (brouillons éditables, publication, clôture), les tentatives avec timer de 10 secondes par question et correction serveur, les résultats enseignant et le classement, ainsi que le compte courant (`/me`), les demandes de rôle et l’espace administrateur (`/admin/*`).
 
 ## Prérequis
 
@@ -30,6 +30,8 @@ Le serveur démarre sur le port défini par `PORT` (3000 par défaut). Vérifier
 - `npm run build` : compile `src/` dans `dist/`.
 - `npm start` : démarre la version compilée.
 - `npm test` : lance les tests d’intégration; ils exigent la base MongoDB dédiée `quizarena_test`.
+- `npm run seed` : insère des comptes de démonstration (`teacher@quizarena.local`, `student1@quizarena.local`, `student2@quizarena.local`, `admin@quizarena.local`), un cours (`DEMO2026`) et un quiz publié. Le compte admin n'est créé que par ce seed : aucun endpoint ne permet d'attribuer ou de modifier le rôle `admin`.
+- `npm run promote-teacher -- <email>` : passe un compte existant au rôle `teacher` (aucun endpoint HTTP public ne permet de s’auto-attribuer ce rôle).
 
 ## Tests d’intégration
 
@@ -45,5 +47,17 @@ Les contrats des routes se trouvent dans `../docs/openapi.yaml`.
 4. `POST /api/v1/auth/logout` révoque la session associée au refresh token.
 
 Le refresh token ne doit jamais être placé dans un header d'authorization. Il est réservé au corps de `/auth/refresh`; l'access token est envoyé via `Authorization: Bearer <token>`.
+
+## Compte, demande enseignant et espace admin
+
+Le contrat est dans `app/docs/contrat-admin-proposition.md` (zip v4). Points clés :
+
+1. `POST /auth/register` crée toujours un `student` ; le champ `role` est refusé (422).
+2. Le rôle est **relu dans MongoDB à chaque requête** (`requireAuthentication`), pas copié du jeton : une décision admin est donc effective immédiatement, même avec un jeton déjà émis. L'app se réaligne en appelant `GET /api/v1/me`.
+3. Un étudiant demande le statut avec `POST /api/v1/me/role-request` ; une seule demande `pending` à la fois, et une nouvelle demande est possible après un refus.
+4. L'admin liste et décide via `GET /admin/role-requests`, `POST /admin/role-requests/{id}/decision`, `GET /admin/users` et `PATCH /admin/users/{id}/role`. Toutes ces routes répondent 403 à un étudiant ou un enseignant.
+5. Aucune réponse admin ne contient `passwordHash`, `accessToken` ni `refreshToken`. Le rôle cible d'un `PATCH` est limité à `student|teacher`.
+
+Note MongoDB : le serveur local est en `standalone`, donc les transactions multi-documents Mongoose ne sont pas disponibles. L'acceptation utilise une mise à jour conditionnelle de la demande (un seul gagnant sous concurrence), puis la promotion ; en cas d'échec de la promotion, la décision est annulée.
 
 Ne jamais committer `.env`. Ajouter les prochaines variables à `.env.example` avec des valeurs d’exemple non secrètes.
