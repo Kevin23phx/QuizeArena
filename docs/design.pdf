@@ -1,0 +1,114 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 3645 >>
+stream
+BT /F2 16 Tf 50 780 Td (Document de Conception \(M1\) - QuizArena \(T17\)) Tj ET
+BT /F1 10 Tf 50 757 Td (=================================================================) Tj ET
+BT /F2 13 Tf 50 730 Td (1. Produit : Problème, Acteurs et User Stories) Tj ET
+BT /F1 10.5 Tf 50 711 Td (Problème : Les enseignants veulent organiser des quiz rapides en classe avec) Tj ET
+BT /F1 10.5 Tf 50 696 Td (correction automatique, minuterie stricte côté serveur et classement instantané.) Tj ET
+BT /F1 10.5 Tf 50 678 Td (Acteurs : Enseignant \(teacher\) et Étudiant \(student\).) Tj ET
+BT /F1 10.5 Tf 50 660 Td (User Stories \(Must\) :) Tj ET
+BT /F1 10.5 Tf 50 642 Td (- US01 : Inscription et connexion sécurisées avec gestion des rôles \(teacher /) Tj ET
+BT /F1 10.5 Tf 50 627 Td (student\).) Tj ET
+BT /F1 10.5 Tf 50 609 Td (- US02 : Renouvellement automatique de session \(access + refresh token rotatif\).) Tj ET
+BT /F1 10.5 Tf 50 591 Td (- US03 : Création d'un cours par l'enseignant avec code d'adhésion unique) Tj ET
+BT /F1 10.5 Tf 50 576 Td (\(joinCode\).) Tj ET
+BT /F1 10.5 Tf 50 558 Td (- US04 : Adhésion d'un étudiant à un cours via son code.) Tj ET
+BT /F1 10.5 Tf 50 540 Td (- US05 : Création de quiz chronométrés et de QCM par l'enseignant.) Tj ET
+BT /F1 10.5 Tf 50 522 Td (- US06 : Passation d'un quiz sans jamais exposer les réponses exactes avant) Tj ET
+BT /F1 10.5 Tf 50 507 Td (soumission.) Tj ET
+BT /F1 10.5 Tf 50 489 Td (- US07 : Correction automatique côté serveur et calcul du classement.) Tj ET
+BT /F1 10.5 Tf 50 471 Td (User Stories \(Should / Could\) : Cache hors-ligne pour la liste des cours,) Tj ET
+BT /F1 10.5 Tf 50 456 Td (statistiques par question, mode quiz live temps réel.) Tj ET
+BT /F2 13 Tf 50 432 Td (2. Modèle de données \(MongoDB / Mongoose\)) Tj ET
+BT /F1 10.5 Tf 50 413 Td (- users : _id, name, email \(unique\), passwordHash, role \(teacher|student\),) Tj ET
+BT /F1 10.5 Tf 50 398 Td (refreshTokenHash.) Tj ET
+BT /F1 10.5 Tf 50 380 Td (- courses : _id, teacherId \(ref users\), title, description, joinCode \(unique\),) Tj ET
+BT /F1 10.5 Tf 50 365 Td (createdAt.) Tj ET
+BT /F1 10.5 Tf 50 347 Td (- course_memberships : _id, courseId \(ref courses\), studentId \(ref users\),) Tj ET
+BT /F1 10.5 Tf 50 332 Td (joinedAt. Index unique \(courseId, studentId\).) Tj ET
+BT /F1 10.5 Tf 50 314 Td (- quizzes : _id, courseId \(ref courses\), title, durationSec, startsAt, endsAt,) Tj ET
+BT /F1 10.5 Tf 50 299 Td (allowMultipleAttempts.) Tj ET
+BT /F1 10.5 Tf 50 281 Td (- questions : _id, quizId \(ref quizzes\), prompt, options[] \(embarquées\),) Tj ET
+BT /F1 10.5 Tf 50 266 Td (correctOptionIndex, points, order.) Tj ET
+BT /F1 10.5 Tf 50 248 Td (- attempts : _id, quizId \(ref quizzes\), studentId \(ref users\), startedAt,) Tj ET
+BT /F1 10.5 Tf 50 233 Td (submittedAt, expiresAt, answers[] \(embarquées\), score, status.) Tj ET
+BT /F1 10.5 Tf 50 215 Td (Décision Embed vs Reference : Les propositions \(options\) sont embarquées dans) Tj ET
+BT /F1 10.5 Tf 50 200 Td (questions car toujours lues ensemble. Les questions et tentatives sont référencées) Tj ET
+BT /F1 10.5 Tf 50 185 Td (pour permettre des requêtes et projections DTO séparées \(masquage de) Tj ET
+BT /F1 10.5 Tf 50 170 Td (correctOptionIndex côté étudiant\).) Tj ET
+BT /F2 13 Tf 50 146 Td (3. Endpoints API et Règles d'autorisation) Tj ET
+BT /F1 10.5 Tf 50 127 Td (- POST /auth/register \(Public, 201\) : inscription utilisateur.) Tj ET
+BT /F1 10.5 Tf 50 109 Td (- POST /auth/login \(Public, 200, rate-limité\) : connexion et émission des jetons.) Tj ET
+BT /F1 10.5 Tf 50 91 Td (- POST /auth/refresh \(Public avec refresh token, 200\) : rotation de session.) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 2608 >>
+stream
+BT /F1 10.5 Tf 50 780 Td (- POST /auth/logout \(Authentifié, 204\) : révocation du refresh token.) Tj ET
+BT /F1 10.5 Tf 50 762 Td (- GET /courses \(Authentifié, 200\) : liste paginée des cours de l'utilisateur.) Tj ET
+BT /F1 10.5 Tf 50 744 Td (- POST /courses \(teacher, 201\) : création d'un cours.) Tj ET
+BT /F1 10.5 Tf 50 726 Td (- POST /courses/join \(student, 200\) : rejoindre un cours par code.) Tj ET
+BT /F1 10.5 Tf 50 708 Td (- GET/POST /courses/:id/quizzes : liste \(membre/propriétaire\) ou création) Tj ET
+BT /F1 10.5 Tf 50 693 Td (\(propriétaire\).) Tj ET
+BT /F1 10.5 Tf 50 675 Td (- POST /quizzes/:id/attempts \(student membre, 201\) : démarrer une tentative \(heure) Tj ET
+BT /F1 10.5 Tf 50 660 Td (serveur\).) Tj ET
+BT /F1 10.5 Tf 50 642 Td (- POST /attempts/:id/submit \(student propriétaire, 200\) : soumettre et corriger.) Tj ET
+BT /F1 10.5 Tf 50 624 Td (- GET /quizzes/:id/leaderboard \(membre/propriétaire, 200\) : classement du quiz.) Tj ET
+BT /F2 13 Tf 50 600 Td (4. Application Flutter : Navigation, Features et BLoC) Tj ET
+BT /F1 10.5 Tf 50 581 Td (Architecture feature-first : lib/core/ +) Tj ET
+BT /F1 10.5 Tf 50 566 Td (lib/features/{auth,courses,quizzes,attempts,leaderboard}/ avec séparation domain /) Tj ET
+BT /F1 10.5 Tf 50 551 Td (data / presentation.) Tj ET
+BT /F1 10.5 Tf 50 533 Td (Navigation : go_router avec garde déclarative redirectFor\(SessionState, location\).) Tj ET
+BT /F1 10.5 Tf 50 515 Td (BLoC / Cubit : SessionCubit, AuthBloc, CoursesBloc \(cache-then-network, recherche) Tj ET
+BT /F1 10.5 Tf 50 500 Td (debounced, adhésion optimiste\), QuizzesBloc, AttemptBloc \(soumission droppable\),) Tj ET
+BT /F1 10.5 Tf 50 485 Td (LeaderboardCubit.) Tj ET
+BT /F2 13 Tf 50 461 Td (5. Architecture Système et Couches) Tj ET
+BT /F1 10.5 Tf 50 442 Td (Flux global : App Flutter \(BLoC + Dio + SecureStorage\) -> HTTPS + JWT Bearer ->) Tj ET
+BT /F1 10.5 Tf 50 427 Td (API Express 5 \(Zod + Helmet + RateLimit\) -> MongoDB Atlas.) Tj ET
+BT /F1 10.5 Tf 50 409 Td (Règle de dépendance Flutter : presentation -> domain <- data. La couche domain est) Tj ET
+BT /F1 10.5 Tf 50 394 Td (en Dart pur \(aucun import Flutter ou Dio\).) Tj ET
+BT /F2 13 Tf 50 370 Td (6. Planification et Risques) Tj ET
+BT /F1 10.5 Tf 50 351 Td (Équipe de 4 membres : chacun contribue à l'API et à l'application Flutter via des) Tj ET
+BT /F1 10.5 Tf 50 336 Td (branches courtes et des Pull Requests relues.) Tj ET
+BT /F1 10.5 Tf 50 318 Td (Risques : fuite des réponses exactes \(mitigé par DTOs stricts\), triche sur le) Tj ET
+BT /F1 10.5 Tf 50 303 Td (chronomètre \(mitigé par horodatage serveur\).) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000000224 00000 n 
+0000000326 00000 n 
+0000004023 00000 n 
+0000004159 00000 n 
+0000006819 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+6955
+%%EOF
