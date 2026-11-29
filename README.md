@@ -9,9 +9,9 @@
 | Membre | Rôle principal | Responsabilités clés |
 |---|---|---|
 | **TOE Kevin** | Lead / Intégration | Planning, issue board, authentification API & Flutter, garde de navigation |
+| **NACOULMA Bethsaleel** | Référent App / Architecture | Clean Architecture feature-first, DI (`get_it`), navigation (`go_router`), quiz & questions |
 | **ZONGO Sadeck** | Référent API / Sécurité | Modèle MongoDB, sécurité, autorisations, endpoints cours & adhésions |
-| **ZONGO Bethsalee** | Référent App / Architecture | Clean Architecture feature-first, DI (`get_it`), navigation (`go_router`), quiz & questions |
-| **YAMEGO Hyacinthe** | App / Produit & UX | Écrans Flutter, parcours utilisateur, états (`StateView`), formulaires |
+| **YAMEOGO Hyacinthe** | App / Produit & UX | Écrans Flutter, parcours utilisateur, états (`StateView`), formulaires |
 | **KYEMTORE Gloria** | Qualité / Tests / Release | Pipeline CI, stratégie de tests, tentatives, correction serveur, classement, APK release |
 
 ---
