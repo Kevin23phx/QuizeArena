@@ -87,6 +87,10 @@ export const refreshController: RequestHandler = async (request, response, next)
       await revokeSessionById(session.sessionId);
       throw new AppError(401, 'INVALID_REFRESH_TOKEN', 'Refresh token is invalid.');
     }
+    if (user.isActive === false) {
+      await revokeSessionById(session.sessionId);
+      throw new AppError(403, 'ACCOUNT_DISABLED', 'This account has been deactivated.');
+    }
 
     const accessToken = await createAccessToken(user.id, user.role as UserRole);
 

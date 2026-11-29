@@ -31,7 +31,14 @@ class _LoginPageState extends State<LoginPage> {
     return BlocProvider(
       create: (_) => sl<AuthCubit>(),
       child: Scaffold(
-        appBar: AppBar(title: const Text('Connexion')),
+        appBar: AppBar(
+          title: const Text('Connexion'),
+          leading: IconButton(
+            tooltip: 'Retour à l’accueil',
+            onPressed: () => context.go(AppRoutes.welcome),
+            icon: const Icon(Icons.arrow_back),
+          ),
+        ),
         body: SafeArea(
           child: Center(
             child: ConstrainedBox(

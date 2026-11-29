@@ -61,12 +61,18 @@ void main() {
         answers: const [
           AttemptAnswer(
             questionId: 'q1',
+            prompt: 'Question 1',
+            options: ['A', 'B'],
+            correctOptionIndex: 1,
             selectedOptionIndex: 1,
             isCorrect: true,
             pointsEarned: 1,
           ),
           AttemptAnswer(
             questionId: 'q2',
+            prompt: 'Question 2',
+            options: ['A', 'B'],
+            correctOptionIndex: 0,
             selectedOptionIndex: null,
             isCorrect: false,
             pointsEarned: 0,

@@ -32,7 +32,14 @@ class _RegisterPageState extends State<RegisterPage> {
     return BlocProvider(
       create: (_) => sl<AuthCubit>(),
       child: Scaffold(
-        appBar: AppBar(title: const Text('Créer un compte')),
+        appBar: AppBar(
+          title: const Text('Créer un compte'),
+          leading: IconButton(
+            tooltip: 'Retour à l’accueil',
+            onPressed: () => context.go(AppRoutes.welcome),
+            icon: const Icon(Icons.arrow_back),
+          ),
+        ),
         body: SafeArea(
           child: Center(
             child: ConstrainedBox(

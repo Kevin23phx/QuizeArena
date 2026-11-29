@@ -8,6 +8,7 @@ import {
   listUsersController,
   meController,
   updateUserRoleController,
+  updateUserStatusController,
 } from './admin.controller.js';
 
 // Compte courant : disponible pour tous les rôles authentifiés.
@@ -22,3 +23,4 @@ adminRouter.get('/role-requests', listRoleRequestsController);
 adminRouter.post('/role-requests/:id/decision', decideRoleRequestController);
 adminRouter.get('/users', listUsersController);
 adminRouter.patch('/users/:id/role', updateUserRoleController);
+adminRouter.patch('/users/:id/status', updateUserStatusController);

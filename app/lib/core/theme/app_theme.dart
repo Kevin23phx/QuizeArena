@@ -10,6 +10,7 @@ abstract final class AppColors {
   static const muted = Color(0xFF3F6468);
   static const border = Color(0xFF9ED8D5);
   static const error = Color(0xFFB3261E);
+  static const errorBg = Color(0xFFF9DEDC);
   static const successBg = Color(0xFFD6F2DA);
   static const successInk = Color(0xFF1B5E20);
   static const neutralBg = Color(0xFFE3E8E8);

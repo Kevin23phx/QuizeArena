@@ -19,7 +19,15 @@ interface AttemptView {
   score: number;
   totalPoints: number;
   currentQuestion?: { id: string; position: number };
-  answers?: Array<{ selectedOptionIndex: number | null; isCorrect: boolean; pointsEarned: number }>;
+  answers?: Array<{
+    questionId: string;
+    prompt: string;
+    options: string[];
+    correctOptionIndex: number;
+    selectedOptionIndex: number | null;
+    isCorrect: boolean;
+    pointsEarned: number;
+  }>;
 }
 
 interface ApiResult<T> {
@@ -305,15 +313,15 @@ test('a student cannot read or answer another student attempt', async (context) 
 
 // ---------- 3. The server grades and never reveals the answer key ----------
 
-test('the server grades each answer and never reveals the answer key', async (context) => {
+test('the server reveals answer keys only after the attempt is completed', async (context) => {
   const quizId = await createPublishedQuiz('Grading quiz');
   const started = await startAttempt(quizId, studentAToken);
   const attempt = started.body.data;
-  const everythingTheStudentSaw: string[] = [started.raw];
+  const responsesBeforeCompletion: string[] = [started.raw];
 
   await context.test('a correct answer earns the points and moves to the next question', async () => {
     const response = await sendAnswer(attempt.id, studentAToken, attempt.currentQuestion?.id ?? '', CORRECT[0]);
-    everythingTheStudentSaw.push(response.raw);
+    responsesBeforeCompletion.push(response.raw);
     assert.equal(response.status, 200);
     assert.equal(response.body.data.status, 'in_progress');
     assert.equal(response.body.data.score, 1);
@@ -322,19 +330,24 @@ test('the server grades each answer and never reveals the answer key', async (co
 
   await context.test('a wrong answer earns nothing and the last answer completes the attempt', async () => {
     const current = await getAttempt(attempt.id, studentAToken);
-    everythingTheStudentSaw.push(current.raw);
+    responsesBeforeCompletion.push(current.raw);
     const response = await sendAnswer(attempt.id, studentAToken, current.body.data.currentQuestion?.id ?? '', WRONG[1]);
-    everythingTheStudentSaw.push(response.raw);
     assert.equal(response.status, 200);
     assert.equal(response.body.data.status, 'completed');
     assert.equal(response.body.data.score, 1);
     assert.equal(response.body.data.totalPoints, 2);
     assert.equal(response.body.data.answers?.[1].isCorrect, false);
     assert.equal(response.body.data.answers?.[1].pointsEarned, 0);
+    assert.deepEqual(
+      response.body.data.answers?.map((answer) => answer.correctOptionIndex),
+      CORRECT,
+    );
+    assert.equal(response.body.data.answers?.[1].prompt, QUESTIONS[1].prompt);
+    assert.deepEqual(response.body.data.answers?.[1].options, QUESTIONS[1].options);
   });
 
-  await context.test('no response shown to the student contains the answer key', async () => {
-    for (const raw of everythingTheStudentSaw) {
+  await context.test('in-progress responses never contain the answer key', async () => {
+    for (const raw of responsesBeforeCompletion) {
       assert.equal(raw.includes('correctOptionIndex'), false);
     }
   });

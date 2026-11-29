@@ -33,7 +33,7 @@ Un compte a un rôle explicite (`teacher` ou `student`). L’inscription et l’
 
 ### Règles métier non négociables
 
-- Les réponses correctes ne sont jamais incluses dans les réponses API destinées à l’étudiant avant la soumission. Utiliser des DTO distincts pour la lecture étudiante et les opérations enseignant.
+- Les réponses correctes ne sont jamais incluses dans les réponses API destinées à l’étudiant pendant une tentative. Elles apparaissent dans le bilan après la fin du quiz. Utiliser des DTO distincts pour la lecture étudiante et les opérations enseignant.
 - Le serveur est l’autorité pour l’heure de début/fin, la durée, l’éligibilité, l’unicité de tentative et la note. L’horloge et les calculs du téléphone ne font pas foi.
 - Un étudiant ne lit/modifie que ses propres tentatives; il n’accède qu’aux quiz de cours dont il est membre et disponibles pour lui.
 - Un enseignant ne gère que ses cours, quiz et questions. Un enseignant ne peut pas administrer les données d’un autre enseignant.

@@ -92,6 +92,13 @@ export async function revokeSessionById(sessionId: string): Promise<void> {
   );
 }
 
+export async function revokeSessionsForUser(userId: string): Promise<void> {
+  await SessionModel.updateMany(
+    { userId, revokedAt: null },
+    { $set: { revokedAt: new Date() } },
+  );
+}
+
 export async function revokeSessionByRefreshToken(refreshToken: string): Promise<void> {
   const refreshTokenHash = hashRefreshToken(refreshToken);
 

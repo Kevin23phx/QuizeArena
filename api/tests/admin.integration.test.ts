@@ -29,6 +29,7 @@ interface AccountData {
   name: string;
   email: string;
   role: Role;
+  isActive: boolean;
   roleRequest: { id: string; status: RequestStatus; createdAt: string } | null;
 }
 
@@ -147,6 +148,7 @@ test('/me reads the role from the database and exposes the last request', async 
   const me = await call<{ data: AccountData }>('/me', studentToken);
   assert.equal(me.status, 200);
   assert.equal(me.body.data.role, 'student');
+  assert.equal(me.body.data.isActive, true);
   assert.equal(me.body.data.roleRequest, null);
   assertNoSecrets(me.raw);
 
@@ -176,6 +178,7 @@ test('students and teachers get 403 on every /admin route', async () => {
     { path: '/admin/users', method: 'GET' },
     { path: `/admin/role-requests/${studentRequestId}/decision`, method: 'POST', body: { decision: 'approve' } },
     { path: `/admin/users/${studentId}/role`, method: 'PATCH', body: { role: 'teacher' } },
+    { path: `/admin/users/${studentId}/status`, method: 'PATCH', body: { isActive: false } },
   ];
 
   for (const token of [studentToken, teacherToken]) {
@@ -206,6 +209,7 @@ test('admin lists requests and users without secrets', async () => {
   assert.equal(users.status, 200);
   assert.ok(users.body.data.some((user) => user.id === studentId));
   assert.ok(users.body.data.some((user) => user.id === student2Id));
+  assert.equal(users.body.data.find((user) => user.id === studentId)?.isActive, true);
   assertNoSecrets(users.raw);
 });
 
@@ -281,6 +285,12 @@ test('unknown request is 404 and invalid input is 422', async () => {
 
   const badPagination = await call<ErrorBody>('/admin/users?limit=100', adminToken);
   assert.equal(badPagination.status, 422);
+
+  const badStatus = await call<ErrorBody>(`/admin/users/${studentId}/status`, adminToken, {
+    method: 'PATCH',
+    body: { active: false },
+  });
+  assert.equal(badStatus.status, 422);
 });
 
 test('admin role can neither be granted nor modified through the API', async () => {
@@ -298,6 +308,13 @@ test('admin role can neither be granted nor modified through the API', async () 
   });
   assert.equal(self.status, 403);
   assert.equal(self.body.error.code, 'ADMIN_IMMUTABLE');
+
+  const selfStatus = await call<ErrorBody>(`/admin/users/${adminId}/status`, adminToken, {
+    method: 'PATCH',
+    body: { isActive: false },
+  });
+  assert.equal(selfStatus.status, 403);
+  assert.equal(selfStatus.body.error.code, 'ADMIN_IMMUTABLE');
 
   const grant = await call<ErrorBody>(`/admin/users/${student2Id}/role`, adminToken, {
     method: 'PATCH',
@@ -318,4 +335,48 @@ test('admin role can neither be granted nor modified through the API', async () 
   assert.equal(patch.status, 200);
   assert.equal(patch.body.data.role, 'teacher');
   assertNoSecrets(patch.raw);
+});
+
+test('admin can deactivate and reactivate users without deleting their data', async () => {
+  const bcrypt = await import('bcryptjs');
+  const { createSessionForUser } = await import('../src/features/auth/session.service.js');
+  await userModule.UserModel.findByIdAndUpdate(teacherId, {
+    $set: { passwordHash: await bcrypt.hash('TeacherPassword123', 4) },
+  });
+  const session = await createSessionForUser(teacherId);
+
+  const disabled = await call<{ data: AccountData }>(`/admin/users/${teacherId}/status`, adminToken, {
+    method: 'PATCH',
+    body: { isActive: false },
+  });
+  assert.equal(disabled.status, 200);
+  assert.equal(disabled.body.data.isActive, false);
+
+  const blockedAccess = await call<ErrorBody>('/me', teacherToken);
+  assert.equal(blockedAccess.status, 403);
+  assert.equal(blockedAccess.body.error.code, 'ACCOUNT_DISABLED');
+
+  const blockedLogin = await call<ErrorBody>('/auth/login', undefined, {
+    method: 'POST',
+    body: { email: 'teacher@test.invalid', password: 'TeacherPassword123' },
+  });
+  assert.equal(blockedLogin.status, 403);
+  assert.equal(blockedLogin.body.error.code, 'ACCOUNT_DISABLED');
+
+  const blockedRefresh = await call<ErrorBody>('/auth/refresh', undefined, {
+    method: 'POST',
+    body: { refreshToken: session.refreshToken },
+  });
+  assert.equal(blockedRefresh.status, 401);
+  assert.equal(blockedRefresh.body.error.code, 'INVALID_REFRESH_TOKEN');
+
+  const reactivated = await call<{ data: AccountData }>(`/admin/users/${teacherId}/status`, adminToken, {
+    method: 'PATCH',
+    body: { isActive: true },
+  });
+  assert.equal(reactivated.status, 200);
+  assert.equal(reactivated.body.data.isActive, true);
+
+  const restoredAccess = await call<{ data: AccountData }>('/me', teacherToken);
+  assert.equal(restoredAccess.status, 200);
 });

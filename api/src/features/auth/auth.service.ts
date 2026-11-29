@@ -58,6 +58,9 @@ export async function verifyCredentials(input: LoginInput) {
   if (!user || !passwordMatches) {
     throw new AppError(401, 'INVALID_CREDENTIALS', 'Email or password is invalid.');
   }
+  if (user.isActive === false) {
+    throw new AppError(403, 'ACCOUNT_DISABLED', 'This account has been deactivated.');
+  }
 
   return {
     id: user.id,

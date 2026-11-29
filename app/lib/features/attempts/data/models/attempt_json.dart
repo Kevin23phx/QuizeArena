@@ -32,6 +32,9 @@ Attempt attemptFromJson(Map<String, dynamic> json) {
       final answer = raw as Map<String, dynamic>;
       return AttemptAnswer(
         questionId: answer['questionId'] as String,
+        prompt: answer['prompt'] as String,
+        options: (answer['options'] as List<dynamic>).cast<String>(),
+        correctOptionIndex: answer['correctOptionIndex'] as int,
         selectedOptionIndex: answer['selectedOptionIndex'] as int?,
         isCorrect: answer['isCorrect'] as bool,
         pointsEarned: answer['pointsEarned'] as int,

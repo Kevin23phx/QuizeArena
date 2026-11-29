@@ -13,14 +13,17 @@ class AttemptState extends Equatable {
     this.failure,
     this.loading = true,
     this.secondsRemaining = 0,
+    this.selectedOptionIndex,
   });
   final Attempt? attempt;
   final Failure? failure;
   final bool loading;
   final int secondsRemaining;
+  final int? selectedOptionIndex;
 
   @override
-  List<Object?> get props => [attempt, failure, loading, secondsRemaining];
+  List<Object?> get props =>
+      [attempt, failure, loading, secondsRemaining, selectedOptionIndex];
 }
 
 class AttemptCubit extends Cubit<AttemptState> {
@@ -30,7 +33,15 @@ class AttemptCubit extends Cubit<AttemptState> {
   Timer? _timer;
 
   Future<void> load() async {
-    emit(AttemptState(attempt: state.attempt, loading: true));
+    _timer?.cancel();
+    emit(
+      AttemptState(
+        attempt: state.attempt,
+        loading: true,
+        secondsRemaining: state.secondsRemaining,
+        selectedOptionIndex: null,
+      ),
+    );
     final result = await _repository.get(attemptId);
     switch (result) {
       case Ok<Attempt>(:final value):
@@ -41,19 +52,29 @@ class AttemptCubit extends Cubit<AttemptState> {
             attempt: state.attempt,
             loading: false,
             failure: failure,
+            secondsRemaining: state.secondsRemaining,
+            selectedOptionIndex: null,
           ),
         );
     }
   }
 
   Future<Failure?> start(String quizId) async {
+    _timer?.cancel();
+    emit(const AttemptState(loading: true));
     final result = await _repository.start(quizId);
     switch (result) {
       case Ok<Attempt>(:final value):
         _setAttempt(value);
         return null;
       case Err<Attempt>(:final failure):
-        emit(AttemptState(loading: false, failure: failure));
+        emit(
+          AttemptState(
+            loading: false,
+            failure: failure,
+            selectedOptionIndex: null,
+          ),
+        );
         return failure;
     }
   }
@@ -62,11 +83,17 @@ class AttemptCubit extends Cubit<AttemptState> {
     final attempt = state.attempt;
     final question = attempt?.currentQuestion;
     if (attempt == null || question == null || state.loading) return null;
+
+    // Arrêter immédiatement le compte à rebours pour éviter les ticks concurrents,
+    // les déverrouillages prématurés et les appels load() en parallèle.
+    _timer?.cancel();
+
     emit(
       AttemptState(
         attempt: attempt,
         loading: true,
         secondsRemaining: state.secondsRemaining,
+        selectedOptionIndex: selectedOptionIndex,
       ),
     );
     final result = await _repository.submit(
@@ -79,15 +106,20 @@ class AttemptCubit extends Cubit<AttemptState> {
         _setAttempt(value);
         return null;
       case Err<Attempt>(:final failure):
-        emit(
-          AttemptState(
-            attempt: attempt,
-            loading: false,
-            failure: failure,
-            secondsRemaining: state.secondsRemaining,
-          ),
-        );
-        if (failure is ConflictFailure) await load();
+        if (failure is ConflictFailure) {
+          // L'état sur le serveur a changé (ex: expiration du temps ou question déjà passée)
+          await load();
+        } else {
+          emit(
+            AttemptState(
+              attempt: attempt,
+              loading: false,
+              failure: failure,
+              secondsRemaining: state.secondsRemaining,
+              selectedOptionIndex: null,
+            ),
+          );
+        }
         return failure;
     }
   }
@@ -100,6 +132,7 @@ class AttemptCubit extends Cubit<AttemptState> {
         attempt: attempt,
         loading: false,
         secondsRemaining: duration,
+        selectedOptionIndex: null,
       ),
     );
     if (attempt.isInProgress) {
@@ -114,6 +147,7 @@ class AttemptCubit extends Cubit<AttemptState> {
               attempt: attempt,
               secondsRemaining: remaining,
               loading: false,
+              selectedOptionIndex: null,
             ),
           );
         }

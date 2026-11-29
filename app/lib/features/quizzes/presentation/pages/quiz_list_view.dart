@@ -165,9 +165,11 @@ class _QuizCard extends StatelessWidget {
               ),
               if (isTeacher) ...[
                 const SizedBox(width: 8),
-                quiz.status == QuizStatus.published
-                    ? const StatusChip.success('Publié')
-                    : const StatusChip.neutral('Brouillon'),
+                switch (quiz.status) {
+                  QuizStatus.published => const StatusChip.success('Publié'),
+                  QuizStatus.closed => const StatusChip.danger('Fermé'),
+                  QuizStatus.draft => const StatusChip.neutral('Brouillon'),
+                },
               ],
             ],
           ),

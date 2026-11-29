@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/attempts/attempts_module.dart';
+import '../../features/admin/admin_module.dart';
 import '../../features/auth/auth_module.dart';
 import '../../features/courses/courses_module.dart';
 import '../../features/leaderboard/leaderboard_module.dart';
@@ -48,6 +49,7 @@ Future<void> configureDependencies({
 
   // --- features (une ligne chacune, le contenu appartient au propriétaire) ---
   registerAuthModule(sl);
+  registerAdminModule(sl);
   registerCoursesModule(sl);
   registerQuizzesModule(sl);
   registerAttemptsModule(sl);

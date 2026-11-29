@@ -24,6 +24,11 @@ const userSchema = new Schema(
       required: true,
       default: 'student',
     },
+    isActive: {
+      type: Boolean,
+      required: true,
+      default: true,
+    },
     passwordHash: {
       type: String,
       required: true,

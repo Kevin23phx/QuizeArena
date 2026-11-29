@@ -29,21 +29,25 @@ Map<String, dynamic> quizDraftToJson(QuizDraft draft) {
 }
 
 Question questionFromJson(Map<String, dynamic> json) {
+  final rawChoices = (json['choices'] ?? json['options']) as List<dynamic>? ?? const [];
   return Question(
     id: json['id'] as String,
     quizId: json['quizId'] as String,
-    text: json['text'] as String,
-    choices: [for (final c in json['choices'] as List<dynamic>) c.toString()],
-    correctIndex: json['correctIndex'] as int,
+    text: (json['text'] ?? json['prompt']) as String,
+    choices: [for (final c in rawChoices) c.toString()],
+    correctIndex: (json['correctIndex'] ?? json['correctOptionIndex']) as int,
     points: (json['points'] as int?) ?? 1,
-    order: (json['order'] as int?) ?? 0,
+    order: ((json['order'] ?? json['position']) as int?) ?? 0,
   );
 }
 
 Map<String, dynamic> questionDraftToJson(QuestionDraft draft) {
   return {
+    'prompt': draft.text,
     'text': draft.text,
+    'options': draft.choices,
     'choices': draft.choices,
+    'correctOptionIndex': draft.correctIndex,
     'correctIndex': draft.correctIndex,
     'points': draft.points,
   };

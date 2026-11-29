@@ -2,10 +2,19 @@ import 'package:equatable/equatable.dart';
 
 enum QuizStatus {
   draft,
-  published;
+  published,
+  closed;
 
-  static QuizStatus parse(String? value) =>
-      value == 'published' ? QuizStatus.published : QuizStatus.draft;
+  static QuizStatus parse(String? value) {
+    switch (value) {
+      case 'published':
+        return QuizStatus.published;
+      case 'closed':
+        return QuizStatus.closed;
+      default:
+        return QuizStatus.draft;
+    }
+  }
 }
 
 class Quiz extends Equatable {

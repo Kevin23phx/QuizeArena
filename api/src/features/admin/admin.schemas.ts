@@ -26,7 +26,12 @@ export const updateUserRoleSchema = z.strictObject({
   role: z.enum(['student', 'teacher']),
 });
 
+export const updateUserStatusSchema = z.strictObject({
+  isActive: z.boolean(),
+});
+
 export type ListRoleRequestsQuery = z.infer<typeof listRoleRequestsQuerySchema>;
 export type DecisionInput = z.infer<typeof decisionSchema>;
 export type ListUsersQuery = z.infer<typeof listUsersQuerySchema>;
 export type UpdateUserRoleInput = z.infer<typeof updateUserRoleSchema>;
+export type UpdateUserStatusInput = z.infer<typeof updateUserStatusSchema>;

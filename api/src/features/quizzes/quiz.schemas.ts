@@ -37,34 +37,66 @@ export const updateQuizSchema = z.strictObject({
   message: 'At least one field must be provided.',
 }).refine(validDateWindow, dateWindowRefinement);
 
-export const createQuestionSchema = z.strictObject({
-  prompt: z.string().trim().min(1).max(500),
-  options: z.array(z.string().trim().min(1).max(150)).min(2).max(6),
-  correctOptionIndex: z.number().int().min(0),
-  points: z.number().int().min(1).max(100).default(1),
-  position: z.number().int().min(0).optional(),
-}).refine((question) => question.correctOptionIndex < question.options.length, {
-  path: ['correctOptionIndex'],
-  message: 'Correct option index must refer to an existing option.',
-});
-
-export const updateQuestionSchema = z.strictObject({
-  prompt: z.string().trim().min(1).max(500).optional(),
-  options: z.array(z.string().trim().min(1).max(150)).min(2).max(6).optional(),
-  correctOptionIndex: z.number().int().min(0).optional(),
-  points: z.number().int().min(1).max(100).optional(),
-  position: z.number().int().min(0).optional(),
-}).refine((data) => Object.keys(data).length > 0, {
-  message: 'At least one field must be provided.',
-}).refine(
-  (question) =>
-    question.options === undefined ||
-    question.correctOptionIndex === undefined ||
-    question.correctOptionIndex < question.options.length,
-  {
+export const createQuestionSchema = z.preprocess(
+  (val) => {
+    if (typeof val === 'object' && val !== null) {
+      const raw = val as Record<string, unknown>;
+      return {
+        prompt: raw.prompt ?? raw.text,
+        options: raw.options ?? raw.choices,
+        correctOptionIndex: raw.correctOptionIndex ?? raw.correctIndex,
+        points: raw.points,
+        position: raw.position ?? raw.order,
+      };
+    }
+    return val;
+  },
+  z.strictObject({
+    prompt: z.string().trim().min(1).max(500),
+    options: z.array(z.string().trim().min(1).max(150)).min(2).max(6),
+    correctOptionIndex: z.number().int().min(0),
+    points: z.number().int().min(1).max(100).default(1),
+    position: z.number().int().min(0).optional(),
+  }).refine((question) => question.correctOptionIndex < question.options.length, {
     path: ['correctOptionIndex'],
     message: 'Correct option index must refer to an existing option.',
+  }),
+);
+
+export const updateQuestionSchema = z.preprocess(
+  (val) => {
+    if (typeof val === 'object' && val !== null) {
+      const raw = val as Record<string, unknown>;
+      const res: Record<string, unknown> = {};
+      if (raw.prompt !== undefined || raw.text !== undefined) res.prompt = raw.prompt ?? raw.text;
+      if (raw.options !== undefined || raw.choices !== undefined) res.options = raw.options ?? raw.choices;
+      if (raw.correctOptionIndex !== undefined || raw.correctIndex !== undefined) {
+        res.correctOptionIndex = raw.correctOptionIndex ?? raw.correctIndex;
+      }
+      if (raw.points !== undefined) res.points = raw.points;
+      if (raw.position !== undefined || raw.order !== undefined) res.position = raw.position ?? raw.order;
+      return res;
+    }
+    return val;
   },
+  z.strictObject({
+    prompt: z.string().trim().min(1).max(500).optional(),
+    options: z.array(z.string().trim().min(1).max(150)).min(2).max(6).optional(),
+    correctOptionIndex: z.number().int().min(0).optional(),
+    points: z.number().int().min(1).max(100).optional(),
+    position: z.number().int().min(0).optional(),
+  }).refine((data) => Object.keys(data).length > 0, {
+    message: 'At least one field must be provided.',
+  }).refine(
+    (question) =>
+      question.options === undefined ||
+      question.correctOptionIndex === undefined ||
+      question.correctOptionIndex < question.options.length,
+    {
+      path: ['correctOptionIndex'],
+      message: 'Correct option index must refer to an existing option.',
+    },
+  ),
 );
 
 export const courseIdParamSchema = z.strictObject({

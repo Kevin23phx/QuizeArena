@@ -16,7 +16,7 @@ class AttemptStartPage extends StatelessWidget {
           listenWhen: (previous, current) =>
               previous.loading && !current.loading && current.attempt != null,
           listener: (context, state) =>
-              context.go('/attempts/${state.attempt!.id}'),
+              context.pushReplacement('/attempts/${state.attempt!.id}'),
           child: BlocBuilder<AttemptCubit, AttemptState>(
             builder: (context, state) => Scaffold(
               appBar: AppBar(title: const Text('Préparation du quiz')),

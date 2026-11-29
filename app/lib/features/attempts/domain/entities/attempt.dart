@@ -38,12 +38,18 @@ class AttemptQuestion extends Equatable {
 class AttemptAnswer extends Equatable {
   const AttemptAnswer({
     required this.questionId,
+    required this.prompt,
+    required this.options,
+    required this.correctOptionIndex,
     required this.selectedOptionIndex,
     required this.isCorrect,
     required this.pointsEarned,
   });
 
   final String questionId;
+  final String prompt;
+  final List<String> options;
+  final int correctOptionIndex;
 
   /// null quand l'étudiant n'a pas répondu à temps.
   final int? selectedOptionIndex;
@@ -55,6 +61,9 @@ class AttemptAnswer extends Equatable {
   @override
   List<Object?> get props => [
         questionId,
+        prompt,
+        options,
+        correctOptionIndex,
         selectedOptionIndex,
         isCorrect,
         pointsEarned,

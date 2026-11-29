@@ -1,10 +1,12 @@
 import { AppError } from '../../core/errors/app-error.js';
 import { UserModel, type UserRole } from '../auth/user.model.js';
+import { revokeSessionsForUser } from '../auth/session.service.js';
 import type {
   DecisionInput,
   ListRoleRequestsQuery,
   ListUsersQuery,
   UpdateUserRoleInput,
+  UpdateUserStatusInput,
 } from './admin.schemas.js';
 import { RoleRequestModel, type RoleRequestStatus } from './role-request.model.js';
 
@@ -13,6 +15,7 @@ interface PublicUserView {
   name: string;
   email: string;
   role: UserRole;
+  isActive: boolean;
 }
 
 function escapeRegExp(value: string): string {
@@ -28,12 +31,19 @@ function isDuplicateKeyError(error: unknown): boolean {
   );
 }
 
-function toPublicUser(user: { _id: { toString(): string }; name: string; email: string; role: string }): PublicUserView {
+function toPublicUser(user: {
+  _id: { toString(): string };
+  name: string;
+  email: string;
+  role: string;
+  isActive: boolean;
+}): PublicUserView {
   return {
     id: user._id.toString(),
     name: user.name,
     email: user.email,
     role: user.role as UserRole,
+    isActive: user.isActive !== false,
   };
 }
 
@@ -138,6 +148,9 @@ export async function decideRoleRequest(
   if (input.decision === 'approve' && target.role !== 'student') {
     throw new AppError(409, 'ROLE_REQUEST_TARGET_CHANGED', 'The account is no longer a student.');
   }
+  if (input.decision === 'approve' && target.isActive === false) {
+    throw new AppError(409, 'ROLE_REQUEST_TARGET_DISABLED', 'The account has been deactivated.');
+  }
 
   const nextStatus: RoleRequestStatus = input.decision === 'approve' ? 'approved' : 'rejected';
   const claimed = await RoleRequestModel.findOneAndUpdate(
@@ -187,7 +200,7 @@ export async function listUsers(query: ListUsersQuery) {
 
   const [users, total] = await Promise.all([
     UserModel.find(filter)
-      .select('name email role')
+      .select('name email role isActive')
       .sort({ createdAt: -1, _id: -1 })
       .skip((query.page - 1) * query.limit)
       .limit(query.limit),
@@ -209,5 +222,18 @@ export async function updateUserRole(targetId: string, input: UpdateUserRoleInpu
 
   target.role = input.role;
   await target.save();
+  return toPublicUser(target);
+}
+
+export async function updateUserStatus(targetId: string, input: UpdateUserStatusInput) {
+  const target = await UserModel.findById(targetId);
+  if (!target) throw new AppError(404, 'USER_NOT_FOUND', 'User not found.');
+  if (target.role === 'admin') {
+    throw new AppError(403, 'ADMIN_IMMUTABLE', 'An administrator account cannot be modified.');
+  }
+
+  target.isActive = input.isActive;
+  await target.save();
+  if (!input.isActive) await revokeSessionsForUser(target.id);
   return toPublicUser(target);
 }

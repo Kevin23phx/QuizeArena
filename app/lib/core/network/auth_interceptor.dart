@@ -60,6 +60,15 @@ class AuthInterceptor extends QueuedInterceptor {
     ErrorInterceptorHandler handler,
   ) async {
     final req = err.requestOptions;
+    final responseBody = err.response?.data;
+    final responseError = responseBody is Map ? responseBody['error'] : null;
+    if (err.response?.statusCode == 403 &&
+        responseError is Map &&
+        responseError['code'] == 'ACCOUNT_DISABLED') {
+      await _onSessionExpired();
+      return handler.next(err);
+    }
+
     final is401 = err.response?.statusCode == 401;
 
     if (!is401 || _isPublic(req) || req.extra[_retriedKey] == true) {

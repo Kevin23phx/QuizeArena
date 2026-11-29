@@ -21,10 +21,14 @@ export const requireAuthentication: RequestHandler = async (request, _response, 
     return;
   }
 
-  const user = await UserModel.findById(userId).select('_id role');
+  const user = await UserModel.findById(userId).select('_id role isActive');
 
   if (!user) {
     next(new AppError(401, 'INVALID_ACCESS_TOKEN', 'Access token is invalid or expired.'));
+    return;
+  }
+  if (user.isActive === false) {
+    next(new AppError(403, 'ACCOUNT_DISABLED', 'This account has been deactivated.'));
     return;
   }
 

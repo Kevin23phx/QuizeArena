@@ -1769,6 +1769,57 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
 
+  /api/v1/admin/users/{userId}/status:
+    patch:
+      summary: Activer ou désactiver un compte (admin uniquement)
+      operationId: updateUserStatus
+      tags:
+        - Admin
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: '^[0-9a-fA-F]{24}$'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateUserStatusRequest'
+      responses:
+        '200':
+          description: État du compte mis à jour.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    $ref: '#/components/schemas/AdminUser'
+        '403':
+          description: L'appelant n'est pas admin ou la cible est un compte admin.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Compte introuvable.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: État invalide.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
 components:
   securitySchemes:
     BearerAuth:
@@ -2091,12 +2142,18 @@ components:
               type: string
               format: date-time
             answers:
+              description: Présentes uniquement après la fin de la tentative; incluent la correction.
               type: array
               items:
                 type: object
-                required: [questionId, isCorrect, pointsEarned, answeredAt]
+                required: [questionId, prompt, options, correctOptionIndex, isCorrect, pointsEarned, answeredAt]
                 properties:
                   questionId: { type: string }
+                  prompt: { type: string }
+                  options:
+                    type: array
+                    items: { type: string }
+                  correctOptionIndex: { type: integer, minimum: 0 }
                   selectedOptionIndex:
                     type: [integer, 'null']
                   isCorrect: { type: boolean }
@@ -2381,6 +2438,7 @@ components:
         - name
         - email
         - role
+        - isActive
       properties:
         id:
           type: string
@@ -2392,6 +2450,8 @@ components:
         role:
           type: string
           enum: [student, teacher, admin]
+        isActive:
+          type: boolean
     UpdateUserRoleRequest:
       type: object
       additionalProperties: false
@@ -2402,6 +2462,15 @@ components:
           type: string
           enum: [student, teacher]
           description: Le rôle admin ne peut jamais être attribué via l'API.
+    UpdateUserStatusRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - isActive
+      properties:
+        isActive:
+          type: boolean
+          description: Désactivation réversible; les données de l'utilisateur sont conservées.
     ErrorResponse:
       type: object
       required:

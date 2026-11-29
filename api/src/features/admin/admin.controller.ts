@@ -7,6 +7,7 @@ import {
   listUsersQuerySchema,
   roleRequestIdParamSchema,
   updateUserRoleSchema,
+  updateUserStatusSchema,
   userIdParamSchema,
 } from './admin.schemas.js';
 import {
@@ -16,6 +17,7 @@ import {
   listRoleRequests,
   listUsers,
   updateUserRole,
+  updateUserStatus,
 } from './admin.service.js';
 
 export const meController: RequestHandler = async (request, response, next) => {
@@ -113,6 +115,26 @@ export const updateUserRoleController: RequestHandler = async (request, response
 
   try {
     const user = await updateUserRole(parsedParams.data.id, parsedBody.data);
+    response.status(200).json({ data: user });
+  } catch (error: unknown) {
+    next(error);
+  }
+};
+
+export const updateUserStatusController: RequestHandler = async (request, response, next) => {
+  const parsedParams = userIdParamSchema.safeParse(request.params);
+  const parsedBody = updateUserStatusSchema.safeParse(request.body);
+  if (!parsedParams.success) {
+    next(new AppError(422, 'VALIDATION_ERROR', 'The user ID is invalid.', toErrorDetails(parsedParams.error.issues)));
+    return;
+  }
+  if (!parsedBody.success) {
+    next(new AppError(422, 'VALIDATION_ERROR', 'The request body is invalid.', toErrorDetails(parsedBody.error.issues)));
+    return;
+  }
+
+  try {
+    const user = await updateUserStatus(parsedParams.data.id, parsedBody.data);
     response.status(200).json({ data: user });
   } catch (error: unknown) {
     next(error);

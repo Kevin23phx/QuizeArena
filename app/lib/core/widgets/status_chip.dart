@@ -15,6 +15,10 @@ class StatusChip extends StatelessWidget {
       : background = AppColors.successBg,
         foreground = AppColors.successInk;
 
+  const StatusChip.danger(this.label, {super.key})
+      : background = AppColors.errorBg,
+        foreground = AppColors.error;
+
   const StatusChip.neutral(this.label, {super.key})
       : background = AppColors.neutralBg,
         foreground = AppColors.neutralInk;

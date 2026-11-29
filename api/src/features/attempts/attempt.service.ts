@@ -17,10 +17,11 @@ export async function startAttempt(quizId: string, studentId: string) {
   const membership = await CourseMembershipModel.exists({ courseId: quiz.courseId, studentId });
   if (!membership) throw new AppError(404, 'QUIZ_NOT_FOUND', 'Quiz not found.');
 
+  const timePerQuestionSeconds = quiz.timePerQuestionSeconds ?? 10;
   const existing = await AttemptModel.findOne({ quizId, studentId });
   if (existing) {
-    await advanceExpiredQuestions(existing, new Date(), quiz.timePerQuestionSeconds);
-    return { created: false, data: await toAttemptView(existing, quiz.timePerQuestionSeconds) };
+    await advanceExpiredQuestions(existing, new Date(), timePerQuestionSeconds);
+    return { created: false, data: await toAttemptView(existing, timePerQuestionSeconds) };
   }
 
   const questions = await QuestionModel.find({ quizId }).sort({ position: 1 }).select('_id points');
@@ -38,12 +39,12 @@ export async function startAttempt(quizId: string, studentId: string) {
       status: 'in_progress',
       totalPoints: questions.reduce((sum, question) => sum + question.points, 0),
     });
-    return { created: true, data: await toAttemptView(attempt, quiz.timePerQuestionSeconds) };
+    return { created: true, data: await toAttemptView(attempt, timePerQuestionSeconds) };
   } catch (error: unknown) {
     if (!isDuplicateKeyError(error)) throw error;
     const concurrentAttempt = await AttemptModel.findOne({ quizId, studentId });
     if (!concurrentAttempt) throw error;
-    return { created: false, data: await toAttemptView(concurrentAttempt, quiz.timePerQuestionSeconds) };
+    return { created: false, data: await toAttemptView(concurrentAttempt, timePerQuestionSeconds) };
   }
 }
 
@@ -52,8 +53,9 @@ export async function getAttempt(attemptId: string, studentId: string) {
   if (!attempt) throw new AppError(404, 'ATTEMPT_NOT_FOUND', 'Attempt not found.');
   const quiz = await QuizModel.findById(attempt.quizId).select('timePerQuestionSeconds');
   if (!quiz) throw new AppError(404, 'ATTEMPT_NOT_FOUND', 'Attempt not found.');
-  await advanceExpiredQuestions(attempt, new Date(), quiz.timePerQuestionSeconds);
-  return { data: await toAttemptView(attempt, quiz.timePerQuestionSeconds) };
+  const timePerQuestionSeconds = quiz.timePerQuestionSeconds ?? 10;
+  await advanceExpiredQuestions(attempt, new Date(), timePerQuestionSeconds);
+  return { data: await toAttemptView(attempt, timePerQuestionSeconds) };
 }
 
 export async function submitAnswer(attemptId: string, studentId: string, input: SubmitAnswerInput) {
@@ -61,21 +63,22 @@ export async function submitAnswer(attemptId: string, studentId: string, input: 
   if (!attempt) throw new AppError(404, 'ATTEMPT_NOT_FOUND', 'Attempt not found.');
   const quiz = await QuizModel.findById(attempt.quizId).select('timePerQuestionSeconds');
   if (!quiz) throw new AppError(404, 'ATTEMPT_NOT_FOUND', 'Attempt not found.');
+  const timePerQuestionSeconds = quiz.timePerQuestionSeconds ?? 10;
 
   if (attempt.status === 'completed') {
     const alreadyAnswered = attempt.answers.some((answer) => answer.questionId.toString() === input.questionId);
-    if (alreadyAnswered) return { data: await toAttemptView(attempt, quiz.timePerQuestionSeconds) };
+    if (alreadyAnswered) return { data: await toAttemptView(attempt, timePerQuestionSeconds) };
     throw new AppError(409, 'ATTEMPT_COMPLETED', 'This attempt is already completed.');
   }
 
   const indexBeforeExpiryCheck = attempt.currentQuestionIndex;
-  const expired = await advanceExpiredQuestions(attempt, new Date(), quiz.timePerQuestionSeconds);
+  const expired = await advanceExpiredQuestions(attempt, new Date(), timePerQuestionSeconds);
   if (expired && attempt.currentQuestionIndex !== indexBeforeExpiryCheck) {
     throw new AppError(409, 'QUESTION_TIME_EXPIRED', 'The time for this question has expired.');
   }
 
   const previousAnswer = attempt.answers.find((answer) => answer.questionId.toString() === input.questionId);
-  if (previousAnswer) return { data: await toAttemptView(attempt, quiz.timePerQuestionSeconds) };
+  if (previousAnswer) return { data: await toAttemptView(attempt, timePerQuestionSeconds) };
 
   const currentQuestionId = attempt.questionIds[attempt.currentQuestionIndex]?.toString();
   if (!currentQuestionId || currentQuestionId !== input.questionId) {
@@ -106,7 +109,7 @@ export async function submitAnswer(attemptId: string, studentId: string, input: 
     attempt.currentQuestionStartedAt = now;
   }
   await saveAttempt(attempt);
-  return { data: await toAttemptView(attempt, quiz.timePerQuestionSeconds) };
+  return { data: await toAttemptView(attempt, timePerQuestionSeconds) };
 }
 
 async function advanceExpiredQuestions(
@@ -166,16 +169,29 @@ async function toAttemptView(attempt: HydratedDocument<AttemptDocument>, timePer
   };
 
   if (attempt.status === 'completed') {
+    const questions = await QuestionModel.find({ _id: { $in: attempt.questionIds } })
+      .select('prompt options +correctOptionIndex');
+    const questionsById = new Map(questions.map((question) => [question.id, question]));
+
     return {
       ...base,
       submittedAt: attempt.submittedAt,
-      answers: attempt.answers.map((answer) => ({
-        questionId: answer.questionId.toString(),
-        selectedOptionIndex: answer.selectedOptionIndex,
-        isCorrect: answer.isCorrect,
-        pointsEarned: answer.pointsEarned,
-        answeredAt: answer.answeredAt,
-      })),
+      answers: attempt.answers.map((answer) => {
+        const question = questionsById.get(answer.questionId.toString());
+        if (!question) {
+          throw new AppError(500, 'ATTEMPT_QUESTION_MISSING', 'A question from this attempt is unavailable.');
+        }
+        return {
+          questionId: answer.questionId.toString(),
+          prompt: question.prompt,
+          options: question.options,
+          correctOptionIndex: question.correctOptionIndex,
+          selectedOptionIndex: answer.selectedOptionIndex,
+          isCorrect: answer.isCorrect,
+          pointsEarned: answer.pointsEarned,
+          answeredAt: answer.answeredAt,
+        };
+      }),
     };
   }
 
