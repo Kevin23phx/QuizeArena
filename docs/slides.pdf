@@ -1,0 +1,476 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R] /Count 9 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 1190 >>
+stream
+q 0.086 0.180 0.180 rg 0.0 577.0 842.0 18.0 re f Q
+q 0.086 0.180 0.180 rg 0.0 0.0 842.0 18.0 re f Q
+q 0.176 0.329 0.329 rg 60.0 425.0 722.0 3.0 re f Q
+q 0.086 0.180 0.180 rg BT /F2 48.0 Tf 304.4 455.0 Td (QuizArena) Tj ET Q
+q 0.302 0.380 0.380 rg BT /F1 18.0 Tf 205.0 392.0 Td (Application mobile de quiz de classe - Sujet T17) Tj ET Q
+q 0.949 0.961 0.961 rg 170.0 330.0 502.0 34.0 re f Q
+q 0.761 0.820 0.820 RG 1.00 w 170.0 330.0 502.0 34.0 re S Q
+q 0.086 0.180 0.180 rg BT /F2 12.5 Tf 252.2 342.0 Td (Flutter + BLoC   |   Node.js + Express 5 + MongoDB) Tj ET Q
+q 0.302 0.380 0.380 rg BT /F2 12.0 Tf 362.7 275.0 Td (Équipe du projet :) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F2 14.0 Tf 364.3 248.0 Td (KYEMTORE Gloria) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F2 14.0 Tf 349.2 224.0 Td (NACOULMA Bethsaleel) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F2 14.0 Tf 387.0 200.0 Td (TOE Kevin) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F2 14.0 Tf 356.7 176.0 Td (YAMEOGO Hyacinthe) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F2 14.0 Tf 375.6 152.0 Td (ZONGO Sadeck) Tj ET Q
+q 0.086 0.180 0.180 rg 190.0 62.0 462.0 42.0 re f Q
+q 1.000 1.000 1.000 rg BT /F2 13.0 Tf 284.1 79.0 Td (Encadrant : Dr. Lebian Wilfried NIKIEMA) Tj ET Q
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 3135 >>
+stream
+q 0.086 0.180 0.180 rg 0.0 531.0 842.0 64.0 re f Q
+q 0.176 0.329 0.329 rg 34.0 547.0 30.0 30.0 re f Q
+q 1.000 1.000 1.000 rg BT /F2 14.0 Tf 45.2 557.0 Td (1) Tj ET Q
+q 1.000 1.000 1.000 rg BT /F2 22.0 Tf 78.0 555.0 Td (Problème & Solution) Tj ET Q
+q 0.086 0.180 0.180 rg 0.0 0.0 842.0 28.0 re f Q
+q 0.949 0.961 0.961 rg BT /F1 10.0 Tf 34.0 9.0 Td (QuizArena \(T17\) - Encadrant : Dr. Lebian Wilfried NIKIEMA) Tj ET Q
+q 1.000 1.000 1.000 rg BT /F2 10.0 Tf 747.0 9.0 Td (Slide 2 / 9) Tj ET Q
+q 1.000 1.000 1.000 rg 34.0 50.0 375.0 455.0 re f Q
+q 0.761 0.820 0.820 RG 1.20 w 34.0 50.0 375.0 455.0 re S Q
+q 0.086 0.180 0.180 rg BT /F2 15.0 Tf 52.0 477.0 Td (Le problème) Tj ET Q
+q 0.176 0.329 0.329 rg 52.0 469.0 75.0 2.5 re f Q
+q 0.078 0.133 0.133 rg BT /F1 12.5 Tf 52.0 442.0 Td (- Évaluer rapidement une classe sur papier) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.5 Tf 52.0 424.0 Td (  est lent à corriger.) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.5 Tf 52.0 402.0 Td (- Les formulaires classiques exposent les) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.5 Tf 52.0 384.0 Td (  réponses côté client \(risque de triche\).) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.5 Tf 52.0 362.0 Td (- Pas de chronomètre strict ni de classement) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.5 Tf 52.0 344.0 Td (  instantané par cours.) Tj ET Q
+q 0.969 0.925 0.925 rg 52.0 76.0 338.0 60.0 re f Q
+q 0.478 0.180 0.180 RG 1.00 w 52.0 76.0 338.0 60.0 re S Q
+q 0.478 0.180 0.180 rg BT /F2 11.5 Tf 66.0 110.0 Td (Constat : l'horloge et le score ne peuvent) Tj ET Q
+q 0.478 0.180 0.180 rg BT /F2 11.5 Tf 66.0 91.0 Td (jamais être confiés au téléphone.) Tj ET Q
+q 1.000 1.000 1.000 rg 433.0 50.0 375.0 455.0 re f Q
+q 0.761 0.820 0.820 RG 1.20 w 433.0 50.0 375.0 455.0 re S Q
+q 0.086 0.180 0.180 rg BT /F2 15.0 Tf 451.0 477.0 Td (Notre solution : QuizArena) Tj ET Q
+q 0.176 0.329 0.329 rg 451.0 469.0 75.0 2.5 re f Q
+q 0.078 0.133 0.133 rg BT /F1 12.5 Tf 451.0 442.0 Td (- Enseignant : crée des cours avec code) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.5 Tf 451.0 424.0 Td (  unique \(joinCode\) et des quiz QCM) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.5 Tf 451.0 406.0 Td (  chronométrés.) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.5 Tf 451.0 384.0 Td (- Étudiant : rejoint le cours par code,) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.5 Tf 451.0 366.0 Td (  passe le quiz, reçoit sa note) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.5 Tf 451.0 348.0 Td (  immédiatement.) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.5 Tf 451.0 326.0 Td (- Serveur = autorité : correction, durée et) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.5 Tf 451.0 308.0 Td (  unicité de tentative.) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.5 Tf 451.0 286.0 Td (- Classement calculé en temps réel après) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.5 Tf 451.0 268.0 Td (  soumission.) Tj ET Q
+q 0.949 0.961 0.961 rg 451.0 76.0 338.0 60.0 re f Q
+q 0.176 0.329 0.329 RG 1.00 w 451.0 76.0 338.0 60.0 re S Q
+q 0.086 0.180 0.180 rg BT /F2 11.5 Tf 465.0 110.0 Td (Fonctionnalité avancée \(T17\) :) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 11.5 Tf 465.0 91.0 Td (Suivi live / classement mis à jour côté serveur.) Tj ET Q
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 4851 >>
+stream
+q 0.086 0.180 0.180 rg 0.0 531.0 842.0 64.0 re f Q
+q 0.176 0.329 0.329 rg 34.0 547.0 30.0 30.0 re f Q
+q 1.000 1.000 1.000 rg BT /F2 14.0 Tf 45.2 557.0 Td (2) Tj ET Q
+q 1.000 1.000 1.000 rg BT /F2 22.0 Tf 78.0 555.0 Td (Acteurs & User Stories) Tj ET Q
+q 0.086 0.180 0.180 rg 0.0 0.0 842.0 28.0 re f Q
+q 0.949 0.961 0.961 rg BT /F1 10.0 Tf 34.0 9.0 Td (QuizArena \(T17\) - Encadrant : Dr. Lebian Wilfried NIKIEMA) Tj ET Q
+q 1.000 1.000 1.000 rg BT /F2 10.0 Tf 747.0 9.0 Td (Slide 3 / 9) Tj ET Q
+q 1.000 1.000 1.000 rg 34.0 50.0 310.0 455.0 re f Q
+q 0.761 0.820 0.820 RG 1.20 w 34.0 50.0 310.0 455.0 re S Q
+q 0.086 0.180 0.180 rg BT /F2 15.0 Tf 52.0 477.0 Td (Acteurs & Ressources) Tj ET Q
+q 0.176 0.329 0.329 rg 52.0 469.0 75.0 2.5 re f Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 52.0 442.0 Td (- Enseignant \(teacher\) : gère cours,) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 52.0 425.0 Td (  quiz, questions et résultats.) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 52.0 404.0 Td (- Étudiant \(student\) : rejoint un) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 52.0 387.0 Td (  cours, passe les quiz, consulte) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 52.0 370.0 Td (  son score.) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 52.0 349.0 Td (- Admin \(admin\) : valide les) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 52.0 332.0 Td (  demandes de rôle enseignant.) Tj ET Q
+q 0.086 0.180 0.180 rg BT /F2 13.0 Tf 52.0 215.0 Td (6 Collections MongoDB :) Tj ET Q
+q 0.302 0.380 0.380 rg BT /F1 11.5 Tf 52.0 188.0 Td (- users, courses, course_memberships) Tj ET Q
+q 0.302 0.380 0.380 rg BT /F1 11.5 Tf 52.0 168.0 Td (- quizzes, questions \(options) Tj ET Q
+q 0.302 0.380 0.380 rg BT /F1 11.5 Tf 52.0 152.0 Td (  embarquées\)) Tj ET Q
+q 0.302 0.380 0.380 rg BT /F1 11.5 Tf 52.0 132.0 Td (- attempts \(réponses & score) Tj ET Q
+q 0.302 0.380 0.380 rg BT /F1 11.5 Tf 52.0 116.0 Td (  serveur\)) Tj ET Q
+q 1.000 1.000 1.000 rg 366.0 50.0 442.0 455.0 re f Q
+q 0.761 0.820 0.820 RG 1.20 w 366.0 50.0 442.0 455.0 re S Q
+q 0.086 0.180 0.180 rg BT /F2 15.0 Tf 384.0 477.0 Td (User Stories principales) Tj ET Q
+q 0.176 0.329 0.329 rg 384.0 469.0 75.0 2.5 re f Q
+q 0.949 0.961 0.961 rg 384.0 430.0 406.0 30.0 re f Q
+q 0.086 0.180 0.180 rg BT /F2 11.0 Tf 392.0 440.0 Td (US01) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 11.0 Tf 440.0 440.0 Td (Inscription / connexion + refresh rotatif) Tj ET Q
+q 0.969 0.925 0.925 rg 726.0 435.0 56.0 20.0 re f Q
+q 0.478 0.180 0.180 rg BT /F2 9.5 Tf 743.7 441.0 Td (MUST) Tj ET Q
+q 1.000 1.000 1.000 rg 384.0 386.0 406.0 30.0 re f Q
+q 0.086 0.180 0.180 rg BT /F2 11.0 Tf 392.0 396.0 Td (US03) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 11.0 Tf 440.0 396.0 Td (Créer un cours avec joinCode unique) Tj ET Q
+q 0.969 0.925 0.925 rg 726.0 391.0 56.0 20.0 re f Q
+q 0.478 0.180 0.180 rg BT /F2 9.5 Tf 743.7 397.0 Td (MUST) Tj ET Q
+q 0.949 0.961 0.961 rg 384.0 342.0 406.0 30.0 re f Q
+q 0.086 0.180 0.180 rg BT /F2 11.0 Tf 392.0 352.0 Td (US04) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 11.0 Tf 440.0 352.0 Td (Rejoindre un cours avec le code) Tj ET Q
+q 0.969 0.925 0.925 rg 726.0 347.0 56.0 20.0 re f Q
+q 0.478 0.180 0.180 rg BT /F2 9.5 Tf 743.7 353.0 Td (MUST) Tj ET Q
+q 1.000 1.000 1.000 rg 384.0 298.0 406.0 30.0 re f Q
+q 0.086 0.180 0.180 rg BT /F2 11.0 Tf 392.0 308.0 Td (US05) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 11.0 Tf 440.0 308.0 Td (Créer un quiz chronométré + QCM) Tj ET Q
+q 0.969 0.925 0.925 rg 726.0 303.0 56.0 20.0 re f Q
+q 0.478 0.180 0.180 rg BT /F2 9.5 Tf 743.7 309.0 Td (MUST) Tj ET Q
+q 0.949 0.961 0.961 rg 384.0 254.0 406.0 30.0 re f Q
+q 0.086 0.180 0.180 rg BT /F2 11.0 Tf 392.0 264.0 Td (US06) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 11.0 Tf 440.0 264.0 Td (Passer un quiz sans voir les réponses) Tj ET Q
+q 0.969 0.925 0.925 rg 726.0 259.0 56.0 20.0 re f Q
+q 0.478 0.180 0.180 rg BT /F2 9.5 Tf 743.7 265.0 Td (MUST) Tj ET Q
+q 1.000 1.000 1.000 rg 384.0 210.0 406.0 30.0 re f Q
+q 0.086 0.180 0.180 rg BT /F2 11.0 Tf 392.0 220.0 Td (US07) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 11.0 Tf 440.0 220.0 Td (Correction automatique par l'API) Tj ET Q
+q 0.969 0.925 0.925 rg 726.0 215.0 56.0 20.0 re f Q
+q 0.478 0.180 0.180 rg BT /F2 9.5 Tf 743.7 221.0 Td (MUST) Tj ET Q
+q 0.949 0.961 0.961 rg 384.0 166.0 406.0 30.0 re f Q
+q 0.086 0.180 0.180 rg BT /F2 11.0 Tf 392.0 176.0 Td (US08) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 11.0 Tf 440.0 176.0 Td (Classement par quiz) Tj ET Q
+q 0.969 0.925 0.925 rg 726.0 171.0 56.0 20.0 re f Q
+q 0.478 0.180 0.180 rg BT /F2 9.5 Tf 743.7 177.0 Td (MUST) Tj ET Q
+q 1.000 1.000 1.000 rg 384.0 122.0 406.0 30.0 re f Q
+q 0.086 0.180 0.180 rg BT /F2 11.0 Tf 392.0 132.0 Td (US09) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 11.0 Tf 440.0 132.0 Td (Cache-then-network pour la liste) Tj ET Q
+q 0.949 0.961 0.961 rg 726.0 127.0 56.0 20.0 re f Q
+q 0.086 0.180 0.180 rg BT /F2 9.5 Tf 738.6 133.0 Td (SHOULD) Tj ET Q
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 3117 >>
+stream
+q 0.086 0.180 0.180 rg 0.0 531.0 842.0 64.0 re f Q
+q 0.176 0.329 0.329 rg 34.0 547.0 30.0 30.0 re f Q
+q 1.000 1.000 1.000 rg BT /F2 14.0 Tf 45.2 557.0 Td (3) Tj ET Q
+q 1.000 1.000 1.000 rg BT /F2 22.0 Tf 78.0 555.0 Td (Architecture du système) Tj ET Q
+q 0.086 0.180 0.180 rg 0.0 0.0 842.0 28.0 re f Q
+q 0.949 0.961 0.961 rg BT /F1 10.0 Tf 34.0 9.0 Td (QuizArena \(T17\) - Encadrant : Dr. Lebian Wilfried NIKIEMA) Tj ET Q
+q 1.000 1.000 1.000 rg BT /F2 10.0 Tf 747.0 9.0 Td (Slide 4 / 9) Tj ET Q
+q 1.000 1.000 1.000 rg 34.0 50.0 774.0 455.0 re f Q
+q 0.761 0.820 0.820 RG 1.20 w 34.0 50.0 774.0 455.0 re S Q
+q 0.086 0.180 0.180 rg BT /F2 15.0 Tf 52.0 477.0 Td (Architecture globale & Clean Architecture Flutter) Tj ET Q
+q 0.176 0.329 0.329 rg 52.0 469.0 75.0 2.5 re f Q
+q 0.078 0.133 0.133 rg BT /F2 13.0 Tf 56.0 435.0 Td (1. Flux Client -> API -> Base de données) Tj ET Q
+q 0.086 0.180 0.180 rg 56.0 355.0 200.0 60.0 re f Q
+q 1.000 1.000 1.000 rg BT /F2 12.5 Tf 95.2 390.0 Td (App Flutter \(BLoC\)) Tj ET Q
+q 0.949 0.961 0.961 rg BT /F1 10.5 Tf 106.1 370.0 Td (Dio + SecureStorage) Tj ET Q
+q 0.086 0.180 0.180 rg BT /F2 10.5 Tf 266.0 380.0 Td (-- HTTPS + JWT ->) Tj ET Q
+q 0.176 0.329 0.329 rg 364.0 355.0 200.0 60.0 re f Q
+q 1.000 1.000 1.000 rg BT /F2 12.5 Tf 386.4 390.0 Td (API Node.js / Express 5) Tj ET Q
+q 0.949 0.961 0.961 rg BT /F1 10.5 Tf 401.0 370.0 Td (Zod + Helmet + RateLimit) Tj ET Q
+q 0.086 0.180 0.180 rg BT /F2 10.5 Tf 574.0 380.0 Td (-- Mongoose ->) Tj ET Q
+q 0.949 0.961 0.961 rg 658.0 355.0 130.0 60.0 re f Q
+q 0.086 0.180 0.180 RG 1.20 w 658.0 355.0 130.0 60.0 re S Q
+q 0.086 0.180 0.180 rg BT /F2 12.0 Tf 680.9 390.0 Td (MongoDB Atlas) Tj ET Q
+q 0.302 0.380 0.380 rg BT /F1 10.5 Tf 688.9 370.0 Td (6 collections) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F2 13.0 Tf 56.0 305.0 Td (2. Clean Architecture feature-first \(lib/features/<feature>/\)) Tj ET Q
+q 0.086 0.180 0.180 rg 56.0 222.0 210.0 62.0 re f Q
+q 1.000 1.000 1.000 rg BT /F2 12.5 Tf 120.5 258.0 Td (Presentation) Tj ET Q
+q 0.949 0.961 0.961 rg BT /F1 10.5 Tf 92.8 238.0 Td (Pages, Widgets, BLoC/Cubit) Tj ET Q
+q 0.086 0.180 0.180 rg BT /F2 12.0 Tf 282.0 248.0 Td (---->) Tj ET Q
+q 0.176 0.329 0.329 rg 330.0 222.0 215.0 62.0 re f Q
+q 1.000 1.000 1.000 rg BT /F2 12.5 Tf 379.6 258.0 Td (Domain \(Dart pur\)) Tj ET Q
+q 0.949 0.961 0.961 rg BT /F1 10.5 Tf 379.2 238.0 Td (0 import Flutter / Dio) Tj ET Q
+q 0.086 0.180 0.180 rg BT /F2 12.0 Tf 560.0 248.0 Td (<----) Tj ET Q
+q 0.949 0.961 0.961 rg 604.0 222.0 184.0 62.0 re f Q
+q 0.086 0.180 0.180 RG 1.20 w 604.0 222.0 184.0 62.0 re S Q
+q 0.086 0.180 0.180 rg BT /F2 12.5 Tf 682.5 258.0 Td (Data) Tj ET Q
+q 0.302 0.380 0.380 rg BT /F1 10.5 Tf 633.0 238.0 Td (Dio, DTOs, FailureMapper) Tj ET Q
+q 0.949 0.961 0.961 rg 56.0 86.0 732.0 74.0 re f Q
+q 0.761 0.820 0.820 RG 1.00 w 56.0 86.0 732.0 74.0 re S Q
+q 0.078 0.133 0.133 rg BT /F2 11.5 Tf 74.0 130.0 Td (Injection \(get_it\) : composition root unique dans lib/core/di/injection.dart) Tj ET Q
+q 0.302 0.380 0.380 rg BT /F1 11.5 Tf 74.0 105.0 Td (Navigation \(go_router\) : garde SessionCubit  |  Configuration : --dart-define=API_URL=...) Tj ET Q
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 3704 >>
+stream
+q 0.086 0.180 0.180 rg 0.0 531.0 842.0 64.0 re f Q
+q 0.176 0.329 0.329 rg 34.0 547.0 30.0 30.0 re f Q
+q 1.000 1.000 1.000 rg BT /F2 14.0 Tf 45.2 557.0 Td (4) Tj ET Q
+q 1.000 1.000 1.000 rg BT /F2 22.0 Tf 78.0 555.0 Td (Sécurité & Règles métier T17) Tj ET Q
+q 0.086 0.180 0.180 rg 0.0 0.0 842.0 28.0 re f Q
+q 0.949 0.961 0.961 rg BT /F1 10.0 Tf 34.0 9.0 Td (QuizArena \(T17\) - Encadrant : Dr. Lebian Wilfried NIKIEMA) Tj ET Q
+q 1.000 1.000 1.000 rg BT /F2 10.0 Tf 747.0 9.0 Td (Slide 5 / 9) Tj ET Q
+q 1.000 1.000 1.000 rg 34.0 50.0 375.0 455.0 re f Q
+q 0.761 0.820 0.820 RG 1.20 w 34.0 50.0 375.0 455.0 re S Q
+q 0.086 0.180 0.180 rg BT /F2 15.0 Tf 52.0 477.0 Td (Sécurité API & Mobile) Tj ET Q
+q 0.176 0.329 0.329 rg 52.0 469.0 75.0 2.5 re f Q
+q 0.078 0.133 0.133 rg BT /F1 11.5 Tf 52.0 442.0 Td (- Mots de passe hachés avec bcrypt /) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 11.5 Tf 52.0 425.0 Td (  Argon2id.) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 11.5 Tf 52.0 404.0 Td (- Access token court + Refresh token rotatif) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 11.5 Tf 52.0 387.0 Td (  stocké haché.) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 11.5 Tf 52.0 366.0 Td (- Refresh concurrent-safe \(single-flight\)) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 11.5 Tf 52.0 349.0 Td (  dans AuthInterceptor.) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 11.5 Tf 52.0 328.0 Td (- Validation Zod sur body/query/params \(drop) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 11.5 Tf 52.0 311.0 Td (  champs inconnus\).) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 11.5 Tf 52.0 290.0 Td (- Rate limiting sur /auth, Helmet, limite) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 11.5 Tf 52.0 273.0 Td (  taille JSON.) Tj ET Q
+q 0.949 0.961 0.961 rg 52.0 76.0 338.0 76.0 re f Q
+q 0.761 0.820 0.820 RG 1.00 w 52.0 76.0 338.0 76.0 re S Q
+q 0.086 0.180 0.180 rg BT /F2 11.0 Tf 66.0 130.0 Td (OWASP API : BOLA \(propriétaire/membre\),) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 11.0 Tf 66.0 111.0 Td (BOPLA \(DTOs séparés\), Broken Auth \(rotation\),) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 11.0 Tf 66.0 92.0 Td (Resource Consumption \(pagination bornée\).) Tj ET Q
+q 1.000 1.000 1.000 rg 433.0 50.0 375.0 455.0 re f Q
+q 0.761 0.820 0.820 RG 1.20 w 433.0 50.0 375.0 455.0 re S Q
+q 0.086 0.180 0.180 rg BT /F2 15.0 Tf 451.0 477.0 Td (Règles serveur non négociables) Tj ET Q
+q 0.176 0.329 0.329 rg 451.0 469.0 75.0 2.5 re f Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 451.0 442.0 Td (- Réponses exactes \(correctOptionIndex\)) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 451.0 424.0 Td (  JAMAIS envoyées au client avant) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 451.0 406.0 Td (  soumission.) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 451.0 384.0 Td (- Chronomètre géré par le serveur \(startedAt) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 451.0 366.0 Td (  / expiresAt\).) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 451.0 344.0 Td (- Une seule tentative par étudiant et par) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 451.0 326.0 Td (  quiz \(index unique\).) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 451.0 304.0 Td (- Correction et calcul du score 100% côté) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 451.0 286.0 Td (  API.) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 451.0 264.0 Td (- Tests d'intégration avec cas de refus) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 451.0 246.0 Td (  \(403\) par ressource.) Tj ET Q
+q 0.918 0.949 0.925 rg 451.0 76.0 338.0 56.0 re f Q
+q 0.122 0.302 0.169 RG 1.00 w 451.0 76.0 338.0 56.0 re S Q
+q 0.122 0.302 0.169 rg BT /F2 11.5 Tf 465.0 107.0 Td (Garanti par tests d'intégration automatisés) Tj ET Q
+q 0.122 0.302 0.169 rg BT /F1 10.5 Tf 465.0 89.0 Td (\(auth, courses, quizzes, attempts, admin\)) Tj ET Q
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 13 0 R >>
+endobj
+15 0 obj
+<< /Length 3765 >>
+stream
+q 0.086 0.180 0.180 rg 0.0 531.0 842.0 64.0 re f Q
+q 0.176 0.329 0.329 rg 34.0 547.0 30.0 30.0 re f Q
+q 1.000 1.000 1.000 rg BT /F2 14.0 Tf 45.2 557.0 Td (5) Tj ET Q
+q 1.000 1.000 1.000 rg BT /F2 22.0 Tf 78.0 555.0 Td (Gestion d'état \(BLoC / Cubit\)) Tj ET Q
+q 0.086 0.180 0.180 rg 0.0 0.0 842.0 28.0 re f Q
+q 0.949 0.961 0.961 rg BT /F1 10.0 Tf 34.0 9.0 Td (QuizArena \(T17\) - Encadrant : Dr. Lebian Wilfried NIKIEMA) Tj ET Q
+q 1.000 1.000 1.000 rg BT /F2 10.0 Tf 747.0 9.0 Td (Slide 6 / 9) Tj ET Q
+q 1.000 1.000 1.000 rg 34.0 50.0 375.0 455.0 re f Q
+q 0.761 0.820 0.820 RG 1.20 w 34.0 50.0 375.0 455.0 re S Q
+q 0.086 0.180 0.180 rg BT /F2 15.0 Tf 52.0 477.0 Td (BLoCs & Cubits implémentés) Tj ET Q
+q 0.176 0.329 0.329 rg 52.0 469.0 75.0 2.5 re f Q
+q 0.086 0.180 0.180 rg BT /F2 11.0 Tf 52.0 442.0 Td (SessionCubit) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 10.5 Tf 165.0 442.0 Td (État global + garde router) Tj ET Q
+q 0.086 0.180 0.180 rg BT /F2 11.0 Tf 52.0 398.0 Td (AuthCubit) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 10.5 Tf 165.0 398.0 Td (Login / Register / Logout) Tj ET Q
+q 0.086 0.180 0.180 rg BT /F2 11.0 Tf 52.0 354.0 Td (CoursesCubit) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 10.5 Tf 165.0 354.0 Td (Liste cours, adhésion par code) Tj ET Q
+q 0.086 0.180 0.180 rg BT /F2 11.0 Tf 52.0 310.0 Td (QuizzesBloc) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 10.5 Tf 165.0 310.0 Td (Liste quiz, cache-then-network) Tj ET Q
+q 0.086 0.180 0.180 rg BT /F2 11.0 Tf 52.0 266.0 Td (QuizEditorCubit) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 10.5 Tf 165.0 266.0 Td (Création/édition quiz et QCM) Tj ET Q
+q 0.086 0.180 0.180 rg BT /F2 11.0 Tf 52.0 222.0 Td (AttemptCubit) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 10.5 Tf 165.0 222.0 Td (Passation, soumission droppable) Tj ET Q
+q 0.086 0.180 0.180 rg BT /F2 11.0 Tf 52.0 178.0 Td (LeaderboardCubit) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 10.5 Tf 165.0 178.0 Td (Classement paginé par quiz) Tj ET Q
+q 0.086 0.180 0.180 rg BT /F2 11.0 Tf 52.0 134.0 Td (AdminCubit) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 10.5 Tf 165.0 134.0 Td (Validation des rôles enseignants) Tj ET Q
+q 1.000 1.000 1.000 rg 433.0 50.0 375.0 455.0 re f Q
+q 0.761 0.820 0.820 RG 1.20 w 433.0 50.0 375.0 455.0 re S Q
+q 0.086 0.180 0.180 rg BT /F2 15.0 Tf 451.0 477.0 Td (Modélisation & Transformateurs) Tj ET Q
+q 0.176 0.329 0.329 rg 451.0 469.0 75.0 2.5 re f Q
+q 0.078 0.133 0.133 rg BT /F2 12.5 Tf 451.0 442.0 Td (4 états obligatoires via StateView :) Tj ET Q
+q 0.949 0.961 0.961 rg 451.0 388.0 78.0 34.0 re f Q
+q 0.761 0.820 0.820 RG 1.00 w 451.0 388.0 78.0 34.0 re S Q
+q 0.086 0.180 0.180 rg BT /F2 10.5 Tf 470.2 401.0 Td (Loading) Tj ET Q
+q 0.949 0.961 0.961 rg 537.0 388.0 78.0 34.0 re f Q
+q 0.761 0.820 0.820 RG 1.00 w 537.0 388.0 78.0 34.0 re S Q
+q 0.086 0.180 0.180 rg BT /F2 10.5 Tf 561.8 401.0 Td (Empty) Tj ET Q
+q 0.969 0.925 0.925 rg 623.0 388.0 82.0 34.0 re f Q
+q 0.478 0.180 0.180 RG 1.00 w 623.0 388.0 82.0 34.0 re S Q
+q 0.478 0.180 0.180 rg BT /F2 10.0 Tf 634.3 401.0 Td (Error+Retry) Tj ET Q
+q 0.086 0.180 0.180 rg 713.0 388.0 76.0 34.0 re f Q
+q 1.000 1.000 1.000 rg BT /F2 10.5 Tf 731.2 401.0 Td (Content) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F2 12.5 Tf 451.0 336.0 Td (Transformateurs d'événements :) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 451.0 308.0 Td (- droppable\(\) : empêche la double) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 451.0 290.0 Td (  soumission d'un quiz.) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 451.0 268.0 Td (- debounce\(\) : recherche fluide sans) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 451.0 250.0 Td (  saturer l'API.) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 451.0 228.0 Td (- Optimistic update + rollback en cas) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 451.0 210.0 Td (  d'échec réseau.) Tj ET Q
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 15 0 R >>
+endobj
+17 0 obj
+<< /Length 3228 >>
+stream
+q 0.086 0.180 0.180 rg 0.0 531.0 842.0 64.0 re f Q
+q 0.176 0.329 0.329 rg 34.0 547.0 30.0 30.0 re f Q
+q 1.000 1.000 1.000 rg BT /F2 14.0 Tf 45.2 557.0 Td (6) Tj ET Q
+q 1.000 1.000 1.000 rg BT /F2 22.0 Tf 78.0 555.0 Td (Tests, CI & Pratiques d'équipe) Tj ET Q
+q 0.086 0.180 0.180 rg 0.0 0.0 842.0 28.0 re f Q
+q 0.949 0.961 0.961 rg BT /F1 10.0 Tf 34.0 9.0 Td (QuizArena \(T17\) - Encadrant : Dr. Lebian Wilfried NIKIEMA) Tj ET Q
+q 1.000 1.000 1.000 rg BT /F2 10.0 Tf 747.0 9.0 Td (Slide 7 / 9) Tj ET Q
+q 1.000 1.000 1.000 rg 34.0 50.0 375.0 455.0 re f Q
+q 0.761 0.820 0.820 RG 1.20 w 34.0 50.0 375.0 455.0 re S Q
+q 0.086 0.180 0.180 rg BT /F2 15.0 Tf 52.0 477.0 Td (Stratégie de tests) Tj ET Q
+q 0.176 0.329 0.329 rg 52.0 469.0 75.0 2.5 re f Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 52.0 442.0 Td (- API \(tests/integration\) : auth, courses,) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 52.0 424.0 Td (  attempts, admin + cas d'accès refusé) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 52.0 406.0 Td (  \(403\).) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 52.0 384.0 Td (- Flutter Core : router_redirect_test,) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 52.0 366.0 Td (  session_cubit_test, state_view_test,) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 52.0 348.0 Td (  contract_alignment_test.) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 52.0 326.0 Td (- Flutter BLoC \(bloc_test\) :) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 52.0 308.0 Td (  auth_cubit_test, courses_cubit_test,) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 52.0 290.0 Td (  quizzes_bloc_test, quiz_editor_cubit_test,) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 52.0 272.0 Td (  attempt_cubit_test \(succès & échec\).) Tj ET Q
+q 1.000 1.000 1.000 rg 433.0 50.0 375.0 455.0 re f Q
+q 0.761 0.820 0.820 RG 1.20 w 433.0 50.0 375.0 455.0 re S Q
+q 0.086 0.180 0.180 rg BT /F2 15.0 Tf 451.0 477.0 Td (CI GitHub Actions & Git) Tj ET Q
+q 0.176 0.329 0.329 rg 451.0 469.0 75.0 2.5 re f Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 451.0 442.0 Td (- Workflow .github/workflows/ci.yml sur) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 451.0 424.0 Td (  chaque PR et push.) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 451.0 402.0 Td (- Job API : npm ci + TypeScript check +) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 451.0 384.0 Td (  tests d'intégration.) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 451.0 362.0 Td (- Job Flutter : flutter pub get + flutter) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 451.0 344.0 Td (  analyze + flutter test.) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 451.0 322.0 Td (- Travail par branches courtes et Pull) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 451.0 304.0 Td (  Requests relues.) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 451.0 282.0 Td (- Contributions réparties sur les 5 membres) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 451.0 264.0 Td (  \(API + Flutter\).) Tj ET Q
+q 0.949 0.961 0.961 rg 451.0 76.0 338.0 56.0 re f Q
+q 0.176 0.329 0.329 RG 1.00 w 451.0 76.0 338.0 56.0 re S Q
+q 0.086 0.180 0.180 rg BT /F2 11.5 Tf 465.0 107.0 Td (Aucun secret dans Git :) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 10.5 Tf 465.0 89.0 Td (Variables .env validées au démarrage + --dart-define.) Tj ET Q
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 17 0 R >>
+endobj
+19 0 obj
+<< /Length 3678 >>
+stream
+q 0.086 0.180 0.180 rg 0.0 531.0 842.0 64.0 re f Q
+q 0.176 0.329 0.329 rg 34.0 547.0 30.0 30.0 re f Q
+q 1.000 1.000 1.000 rg BT /F2 14.0 Tf 45.2 557.0 Td (7) Tj ET Q
+q 1.000 1.000 1.000 rg BT /F2 22.0 Tf 78.0 555.0 Td (Démonstration & Livrables) Tj ET Q
+q 0.086 0.180 0.180 rg 0.0 0.0 842.0 28.0 re f Q
+q 0.949 0.961 0.961 rg BT /F1 10.0 Tf 34.0 9.0 Td (QuizArena \(T17\) - Encadrant : Dr. Lebian Wilfried NIKIEMA) Tj ET Q
+q 1.000 1.000 1.000 rg BT /F2 10.0 Tf 747.0 9.0 Td (Slide 8 / 9) Tj ET Q
+q 1.000 1.000 1.000 rg 34.0 50.0 375.0 455.0 re f Q
+q 0.761 0.820 0.820 RG 1.20 w 34.0 50.0 375.0 455.0 re S Q
+q 0.086 0.180 0.180 rg BT /F2 15.0 Tf 52.0 477.0 Td (Scénario de démonstration) Tj ET Q
+q 0.176 0.329 0.329 rg 52.0 469.0 75.0 2.5 re f Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 52.0 442.0 Td (- 1. Connexion Enseignant -> création d'un) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 52.0 424.0 Td (  cours -> partage du code DEMO2026.) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 52.0 402.0 Td (- 2. Création d'un quiz chronométré avec) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 52.0 384.0 Td (  questions QCM.) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 52.0 362.0 Td (- 3. Connexion Étudiant -> adhésion au cours) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 52.0 344.0 Td (  avec le code.) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 52.0 322.0 Td (- 4. Passation du quiz -> soumission -> note) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 52.0 304.0 Td (  calculée par l'API.) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 12.0 Tf 52.0 282.0 Td (- 5. Consultation du classement mis à jour.) Tj ET Q
+q 0.949 0.961 0.961 rg 52.0 76.0 338.0 56.0 re f Q
+q 0.086 0.180 0.180 RG 1.00 w 52.0 76.0 338.0 56.0 re S Q
+q 0.086 0.180 0.180 rg BT /F2 11.5 Tf 66.0 107.0 Td (Testé sur appareil réel \(TECNO KM5\)) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 10.5 Tf 66.0 89.0 Td (Vidéo de secours disponible dans docs/demo.mp4) Tj ET Q
+q 1.000 1.000 1.000 rg 433.0 50.0 375.0 455.0 re f Q
+q 0.761 0.820 0.820 RG 1.20 w 433.0 50.0 375.0 455.0 re S Q
+q 0.086 0.180 0.180 rg BT /F2 15.0 Tf 451.0 477.0 Td (Livrables du projet) Tj ET Q
+q 0.176 0.329 0.329 rg 451.0 469.0 75.0 2.5 re f Q
+q 0.078 0.133 0.133 rg BT /F1 11.0 Tf 451.0 440.0 Td (API Node.js + MongoDB \(api/\)) Tj ET Q
+q 0.918 0.949 0.925 rg 735.0 436.0 54.0 20.0 re f Q
+q 0.122 0.302 0.169 rg BT /F2 10.0 Tf 751.2 441.0 Td (Prêt) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 11.0 Tf 451.0 394.0 Td (Application Flutter \(app/\) + APK) Tj ET Q
+q 0.918 0.949 0.925 rg 735.0 390.0 54.0 20.0 re f Q
+q 0.122 0.302 0.169 rg BT /F2 10.0 Tf 751.2 395.0 Td (Prêt) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 11.0 Tf 451.0 348.0 Td (Pipeline CI \(.github/workflows\)) Tj ET Q
+q 0.918 0.949 0.925 rg 735.0 344.0 54.0 20.0 re f Q
+q 0.122 0.302 0.169 rg BT /F2 10.0 Tf 751.2 349.0 Td (Prêt) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 11.0 Tf 451.0 302.0 Td (OpenAPI \(docs/openapi.yaml\)) Tj ET Q
+q 0.918 0.949 0.925 rg 735.0 298.0 54.0 20.0 re f Q
+q 0.122 0.302 0.169 rg BT /F2 10.0 Tf 751.2 303.0 Td (Prêt) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 11.0 Tf 451.0 256.0 Td (Design & Rapport \(PDF\)) Tj ET Q
+q 0.918 0.949 0.925 rg 735.0 252.0 54.0 20.0 re f Q
+q 0.122 0.302 0.169 rg BT /F2 10.0 Tf 751.2 257.0 Td (Prêt) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 11.0 Tf 451.0 210.0 Td (Vidéo démo <= 3 min \(demo.mp4\)) Tj ET Q
+q 0.918 0.949 0.925 rg 735.0 206.0 54.0 20.0 re f Q
+q 0.122 0.302 0.169 rg BT /F2 10.0 Tf 751.2 211.0 Td (Prêt) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F1 11.0 Tf 451.0 164.0 Td (Slides soutenance \(slides.pdf\)) Tj ET Q
+q 0.918 0.949 0.925 rg 735.0 160.0 54.0 20.0 re f Q
+q 0.122 0.302 0.169 rg BT /F2 10.0 Tf 751.2 165.0 Td (Prêt) Tj ET Q
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 19 0 R >>
+endobj
+21 0 obj
+<< /Length 955 >>
+stream
+q 0.086 0.180 0.180 rg 0.0 577.0 842.0 18.0 re f Q
+q 0.086 0.180 0.180 rg 0.0 0.0 842.0 18.0 re f Q
+q 0.086 0.180 0.180 rg BT /F2 36.0 Tf 148.8 415.0 Td (Merci pour votre attention !) Tj ET Q
+q 0.302 0.380 0.380 rg BT /F1 20.0 Tf 321.0 365.0 Td (Questions & Réponses) Tj ET Q
+q 0.761 0.820 0.820 rg 120.0 330.0 602.0 2.0 re f Q
+q 0.302 0.380 0.380 rg BT /F2 12.0 Tf 362.7 290.0 Td (Équipe QuizArena :) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F2 13.5 Tf 366.3 262.0 Td (KYEMTORE Gloria) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F2 13.5 Tf 351.7 239.0 Td (NACOULMA Bethsaleel) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F2 13.5 Tf 388.2 216.0 Td (TOE Kevin) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F2 13.5 Tf 359.0 193.0 Td (YAMEOGO Hyacinthe) Tj ET Q
+q 0.078 0.133 0.133 rg BT /F2 13.5 Tf 377.3 170.0 Td (ZONGO Sadeck) Tj ET Q
+q 0.086 0.180 0.180 rg 190.0 62.0 462.0 42.0 re f Q
+q 1.000 1.000 1.000 rg BT /F2 13.0 Tf 284.1 79.0 Td (Encadrant : Dr. Lebian Wilfried NIKIEMA) Tj ET Q
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 21 0 R >>
+endobj
+xref
+0 23
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000176 00000 n 
+0000000273 00000 n 
+0000000375 00000 n 
+0000001617 00000 n 
+0000001753 00000 n 
+0000004940 00000 n 
+0000005076 00000 n 
+0000009979 00000 n 
+0000010116 00000 n 
+0000013286 00000 n 
+0000013424 00000 n 
+0000017181 00000 n 
+0000017319 00000 n 
+0000021137 00000 n 
+0000021275 00000 n 
+0000024556 00000 n 
+0000024694 00000 n 
+0000028425 00000 n 
+0000028563 00000 n 
+0000029570 00000 n 
+trailer
+<< /Size 23 /Root 1 0 R >>
+startxref
+29708
+%%EOF

@@ -1,0 +1,95 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 3491 >>
+stream
+BT /F2 16 Tf 50 780 Td (Rapport Final \(M4\) - QuizArena \(T17\)) Tj ET
+BT /F1 10 Tf 50 757 Td (=================================================================) Tj ET
+BT /F2 13 Tf 50 730 Td (1. Présentation du produit) Tj ET
+BT /F1 10.5 Tf 50 711 Td (QuizArena \(T17\) est une application mobile de quiz de classe développée avec) Tj ET
+BT /F1 10.5 Tf 50 696 Td (Flutter \(BLoC\) et Node.js / Express 5 / MongoDB.) Tj ET
+BT /F1 10.5 Tf 50 678 Td (Les enseignants créent des cours protégés par un code unique et des quiz) Tj ET
+BT /F1 10.5 Tf 50 663 Td (chronométrés. Les étudiants rejoignent un cours, passent le quiz et consultent) Tj ET
+BT /F1 10.5 Tf 50 648 Td (leurs résultats et le classement calculés par le serveur.) Tj ET
+BT /F1 10.5 Tf 50 630 Td (\(Les captures d'écran de l'application finale seront ajoutées après validation sur) Tj ET
+BT /F1 10.5 Tf 50 615 Td (appareil.\)) Tj ET
+BT /F2 13 Tf 50 591 Td (2. Architecture API et Application Flutter) Tj ET
+BT /F1 10.5 Tf 50 572 Td (API \(api/\) : structure en couches \(routes -> controllers -> services -> models\),) Tj ET
+BT /F1 10.5 Tf 50 557 Td (validation Zod sur chaque entrée, format d'erreur unifié et indexation MongoDB.) Tj ET
+BT /F1 10.5 Tf 50 539 Td (Application Flutter \(app/\) : Clean Architecture feature-first \(auth, courses,) Tj ET
+BT /F1 10.5 Tf 50 524 Td (quizzes, attempts, leaderboard\). Injection de dépendances centralisée dans) Tj ET
+BT /F1 10.5 Tf 50 509 Td (lib/core/di/injection.dart via get_it.) Tj ET
+BT /F2 13 Tf 50 485 Td (3. Sécurité et matrice OWASP API) Tj ET
+BT /F1 10.5 Tf 50 466 Td (- API1 \(BOLA\) : vérification systématique du propriétaire \(teacherId / studentId\)) Tj ET
+BT /F1 10.5 Tf 50 451 Td (et de l'adhésion au cours sur chaque requête.) Tj ET
+BT /F1 10.5 Tf 50 433 Td (- API2 \(Broken Authentication\) : mots de passe hachés \(Argon2id/bcrypt\), access) Tj ET
+BT /F1 10.5 Tf 50 418 Td (token court, refresh token rotatif stocké haché et révoqué au logout, rate) Tj ET
+BT /F1 10.5 Tf 50 403 Td (limiting.) Tj ET
+BT /F1 10.5 Tf 50 385 Td (- API3 \(BOPLA\) : DTOs distincts pour étudiant et enseignant \(correctOptionIndex) Tj ET
+BT /F1 10.5 Tf 50 370 Td (jamais envoyé avant soumission\) et suppression des champs inconnus par Zod.) Tj ET
+BT /F1 10.5 Tf 50 352 Td (- API4 \(Resource Consumption\) : pagination bornée sur toutes les listes et limite) Tj ET
+BT /F1 10.5 Tf 50 337 Td (de taille du corps JSON.) Tj ET
+BT /F2 13 Tf 50 313 Td (4. Gestion d'état \(BLoC / Cubit\)) Tj ET
+BT /F1 10.5 Tf 50 294 Td (- SessionCubit : gère l'état connecté/déconnecté et pilote la redirection) Tj ET
+BT /F1 10.5 Tf 50 279 Td (go_router.) Tj ET
+BT /F1 10.5 Tf 50 261 Td (- Écrans de données : utilisation de StateView pour afficher distinctement les) Tj ET
+BT /F1 10.5 Tf 50 246 Td (états loading, empty, error \(avec bouton Réessayer\) et content.) Tj ET
+BT /F1 10.5 Tf 50 228 Td (- Transformateurs d'événements : droppable\(\) sur la soumission pour éviter les) Tj ET
+BT /F1 10.5 Tf 50 213 Td (doubles envois et debounce\(\) sur la recherche.) Tj ET
+BT /F2 13 Tf 50 189 Td (5. Stratégie de tests) Tj ET
+BT /F1 10.5 Tf 50 170 Td (- Tests d'intégration API : authentification, opérations CRUD et tests de refus) Tj ET
+BT /F1 10.5 Tf 50 155 Td (d'accès \(403\) entre utilisateurs.) Tj ET
+BT /F1 10.5 Tf 50 137 Td (- Tests Flutter : tests de routage \(router_redirect_test.dart\), SessionCubit) Tj ET
+BT /F1 10.5 Tf 50 122 Td (\(session_cubit_test.dart\), contrats, StateView et bloc_test.) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 1004 >>
+stream
+BT /F2 13 Tf 50 774 Td (6. Fonctionnalité avancée) Tj ET
+BT /F1 10.5 Tf 50 755 Td (Intégration verticale de la fonctionnalité avancée retenue \(suivi temps réel /) Tj ET
+BT /F1 10.5 Tf 50 740 Td (recherche avancée\), en conservant l'autorité du serveur sur les scores et le) Tj ET
+BT /F1 10.5 Tf 50 725 Td (chronomètre.) Tj ET
+BT /F2 13 Tf 50 701 Td (7. Trois décisions techniques à améliorer avec le recul) Tj ET
+BT /F1 10.5 Tf 50 682 Td (1. Générer les DTOs clients depuis un schéma OpenAPI partagé.) Tj ET
+BT /F1 10.5 Tf 50 664 Td (2. Uniformiser l'environnement Android/NDK dès le début du projet \(et via la CI\).) Tj ET
+BT /F1 10.5 Tf 50 646 Td (3. Automatiser le script de seed MongoDB dès le jalon M2 pour accélérer les tests.) Tj ET
+BT /F2 13 Tf 50 622 Td (8. Contributions individuelles) Tj ET
+BT /F1 10.5 Tf 50 603 Td (\(Chaque membre du groupe rédige ici son paragraphe personnel avec les liens vers) Tj ET
+BT /F1 10.5 Tf 50 588 Td (ses Pull Requests principales avant la soutenance.\)) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000000224 00000 n 
+0000000326 00000 n 
+0000003869 00000 n 
+0000004005 00000 n 
+0000005061 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+5197
+%%EOF
