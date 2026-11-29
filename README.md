@@ -18,12 +18,14 @@
 
 ## 🔗 Liens des livrables
 
-- **API déployée (HTTPS)** : `<URL_API_DEPLOYEE>` *(à compléter après déploiement)*
-- **APK Release (Android)** : `app/build/outputs/apk/release/app-release.apk` *(à générer avec NDK configuré)*
+- **API déployée (HTTPS)** : `<URL_API_DEPLOYEE>` *(à renseigner avec l'URL publique de votre hébergeur)*
+- **APK Release (Android)** : [GitHub Releases (`v1.0.0`)](https://github.com/Kevin23phx/QuizeArena/releases)
 - **Vidéo de démonstration (≤ 3 min)** : [`docs/demo.mp4`](docs/demo.mp4)
 - **Document de conception (M1)** : [`docs/design.pdf`](docs/design.pdf)
 - **Rapport final (M4)** : [`docs/report.pdf`](docs/report.pdf)
-- **Tableau de suivi (Issue Board)** : `<LIEN_ISSUE_BOARD>` *(à compléter)*
+- **Slides de soutenance** : [`docs/slides.pdf`](docs/slides.pdf)
+- **Spécification OpenAPI** : [`docs/openapi.yaml`](docs/openapi.yaml)
+- **Tableau de suivi (Issues)** : [GitHub Issues](https://github.com/Kevin23phx/QuizeArena/issues)
 
 ---
 
