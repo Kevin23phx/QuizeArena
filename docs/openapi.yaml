@@ -13,6 +13,8 @@ info:
   version: 0.1.0
   description: Contrat HTTP de l'API mobile QuizArena.
 servers:
+  - url: https://quizarena-api-0glu.onrender.com
+    description: API déployée sur Render
   - url: http://localhost:3000
     description: Serveur local de développement
 paths:

@@ -22,6 +22,8 @@ Le serveur démarre sur le port défini par `PORT` (3000 par défaut). Vérifier
 
 - `GET http://localhost:3000/api/v1/health` : le processus répond.
 - `GET http://localhost:3000/api/v1/ready` : le processus répond et MongoDB est connecté.
+- `GET http://localhost:3000/api-docs/` : interface Swagger interactive.
+- `GET http://localhost:3000/openapi.yaml` : contrat OpenAPI brut.
 
 ## Déploiement sur Render
 
@@ -32,6 +34,7 @@ Le fichier `../render.yaml` configure l'API comme service Node gratuit. Pour le 
 3. Lors de la création du service, fournissez `MONGODB_URI` avec l'URI Atlas (par exemple `mongodb+srv://...`). Render génère `JWT_ACCESS_SECRET`; les autres variables sont définies par le Blueprint.
 4. Dans Render, relevez les plages IP sortantes du service (Connect > Outbound), puis autorisez ces plages CIDR uniquement dans l'accès réseau Atlas. N'ouvrez pas l'accès à toutes les IPs (`0.0.0.0/0`).
 5. Après le déploiement, vérifiez `https://<nom-du-service>.onrender.com/api/v1/health`, puis `/api/v1/ready` pour confirmer la connexion à MongoDB. Utilisez un mot de passe fort et n'exposez jamais l'URI de connexion.
+6. L'interface Swagger est disponible sur `https://quizarena-api-0glu.onrender.com/api-docs/`; le contrat brut est servi sur `/openapi.yaml`.
 
 Le service gratuit peut s'endormir après une période d'inactivité, ce qui entraîne un délai au premier appel. `CORS_ORIGIN` vaut `*` pour permettre les clients mobiles; si vous hébergez aussi Flutter Web, remplacez cette valeur dans Render par l'origine exacte du site web.
 
