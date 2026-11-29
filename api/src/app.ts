@@ -45,6 +45,8 @@ app.use(
   }),
 );
 
+app.get('/', (_request, response) => response.redirect('/api-docs/'));
+
 app.use('/api/v1', healthRouter);
 app.use('/api/v1/auth', authRouter);
 app.use('/api/v1', accountRouter);

@@ -43,3 +43,10 @@ test('serves Swagger UI and its OpenAPI document', async () => {
   assert.match(specResponse.headers.get('content-type') ?? '', /application\/yaml/);
   assert.match(await specResponse.text(), /^openapi: 3\.1\.0/m);
 });
+
+test('redirects the API root to Swagger UI', async () => {
+  const response = await fetch(baseUrl, { redirect: 'manual' });
+
+  assert.equal(response.status, 302);
+  assert.equal(response.headers.get('location'), '/api-docs/');
+});
