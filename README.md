@@ -9,7 +9,7 @@
 | Membre | Rôle principal | Responsabilités clés |
 |---|---|---|
 | **KYEMTORE Gloria** | Qualité / Tests / Release | Pipeline CI, stratégie de tests, tentatives, correction serveur, classement, APK release |
-| **NACOULMA Bethsaleel** | Référent App / Architecture | Clean Architecture feature-first, DI (`get_it`), navigation (`go_router`), quiz & questions |
+| **NACOULMA Betsaléel** | Référent App / Architecture | Clean Architecture feature-first, DI (`get_it`), navigation (`go_router`), quiz & questions |
 | **TOE Kevin** | Lead / Intégration | Planning, issue board, authentification API & Flutter, garde de navigation |
 | **YAMEOGO Hyacinthe** | App / Produit & UX | Écrans Flutter, parcours utilisateur, états (`StateView`), formulaires |
 | **ZONGO Sadeck** | Référent API / Sécurité | Modèle MongoDB, sécurité, autorisations, endpoints cours & adhésions |
