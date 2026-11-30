@@ -18,7 +18,7 @@
 
 ## 🔗 Liens des livrables
 
-- **API déployée (HTTPS)** : `<URL_API_DEPLOYEE>` *(à renseigner avec l'URL publique de votre hébergeur)*
+- **API déployée (HTTPS)** : [https://quizarena-api-0glu.onrender.com](https://quizarena-api-0glu.onrender.com)
 - **APK Release (Android)** : [GitHub Releases (`v1.0.0`)](https://github.com/Kevin23phx/QuizeArena/releases)
 - **Vidéo de démonstration (≤ 3 min)** : [`docs/demo.mp4`](docs/demo.mp4)
 - **Document de conception (M1)** : [`docs/design.pdf`](docs/design.pdf)
@@ -116,5 +116,4 @@ cd app && flutter analyze && flutter test
 
 ## ⚠️ Limites connues et reste à finaliser
 
-- L'URL de l'API déployée (`<URL_API_DEPLOYEE>`) et le lien du tableau d'issues (`<LIEN_ISSUE_BOARD>`) doivent être renseignés dans ce README.
-- Les captures d'écran (`docs/screenshots/`) et les slides (`docs/slides.pdf`) restent à ajouter pour la soutenance.
+- Les captures d'écran (`docs/screenshots/`) et l'attachement du fichier `.apk` sur la Release GitHub `v1.0.0` sont à finaliser par l'équipe.
